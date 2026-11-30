@@ -124,7 +124,7 @@ TurboSnap is an excellent feature for monorepos, helping avoid re-snapshotting a
 
 The `--untraced` CLI flag can be used to ignore all changes outside of a package or related packages. For example, given a monorepo with unrelated packages `UI` and `app`, you can add the following CLI option to `UI`’s Chromatic command to only run snapshots when files inside the `UI` package change: `--untraced \"./packages/!(UI)/**\"`.
 
-Note that the glob pattern starts at the repository's root directory, not in the `UI` package directory. You can also specify `--untraced` multiple times to include multiple glob patterns. Setting `--working-dir` does not change that, and other path options resolve differently — see [TurboSnap config paths](/docs/turbosnap/config-paths).
+Note that the glob pattern starts at the repository's root directory, not in the `UI` package directory. You can also specify `--untraced` multiple times to include multiple glob patterns. Setting the GitHub Action's `workingDir` input does not change that, and other path options resolve differently — see [TurboSnap config paths](/docs/turbosnap/config-paths).
 
 ```shell
 npx chromatic --only-changed --untraced=package.json,yarn.lock --exit-zero-on-changes
