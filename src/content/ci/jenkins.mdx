@@ -50,7 +50,7 @@ To integrate Chromatic with your existing [multistage pipeline](https://www.jenk
          stage('Vitest') {
            agent {
              docker {
-               image 'mcr.microsoft.com/playwright:v1.63.0-noble'
+               image 'mcr.microsoft.com/playwright:v1.65.1-noble'
                reuseNode true
              }
            }
@@ -84,7 +84,7 @@ To integrate Chromatic with your existing [multistage pipeline](https://www.jenk
          stage('Playwright') {
            agent {
              docker {
-               image 'mcr.microsoft.com/playwright:v1.63.0-noble'
+               image 'mcr.microsoft.com/playwright:v1.65.1-noble'
                reuseNode true
              }
            }
@@ -127,7 +127,7 @@ To integrate Chromatic with your existing [multistage pipeline](https://www.jenk
          stage('Cypress') {
            agent {
              docker {
-               image 'cypress/browsers:node-24.20.0-chrome-152.0.7977.64-1-ff-155.0-edge-152.0.4191.53-1'
+               image 'cypress/browsers:node-24.22.1-chrome-156.0.8078.73-1-ff-159.0-edge-156.0.4314.50-1'
                reuseNode true
              }
            }
