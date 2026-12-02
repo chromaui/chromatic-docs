@@ -21,6 +21,11 @@ Before submitting a vulnerability request, download the **Responsible Disclosure
 
 Chromatic is grateful to the following individuals for responsibly disclosing security issues, allowing us to make Chromatic safer for everyone.
 
+#### 2026
+
+- [kta1kri](https://github.com/kta1kri)
+- [EZO Labs Security](https://github.com/superbot-helper)
+
 #### 2025
 
 - [Matt Gill](https://www.linkedin.com/in/mattagill)
