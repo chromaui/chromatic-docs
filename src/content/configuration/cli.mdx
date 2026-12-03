@@ -6,6 +6,7 @@ sidebar: { order: 2 }
 
 import { TabItem, Tabs } from '../../components/Tabs';
 import { AICallout } from '../../components/AICallout';
+import InstallSnippets from '../../components/InstallSnippets.astro';
 
 # Chromatic CLI
 
@@ -169,9 +170,27 @@ This lets your pipeline continue while a separate required check tracks visual c
 
 Run Chromatic with `--diagnostics-file` to save `chromatic-diagnostics.json`:
 
-```shell
-yarn chromatic --diagnostics-file
-```
+{/* prettier-ignore-start */}
+
+<InstallSnippets>
+  <Fragment slot="npm">
+  ```shell
+  npx chromatic --diagnostics-file
+  ```
+  </Fragment>
+  <Fragment slot="yarn">
+  ```shell
+  yarn chromatic --diagnostics-file
+  ```
+  </Fragment>
+  <Fragment slot="pnpm">
+  ```shell
+  pnpm chromatic --diagnostics-file
+  ```
+  </Fragment>
+</InstallSnippets>
+
+{/* prettier-ignore-end */}
 
 Save the file as a CI artifact, including when the command fails. Make sure your integration reads the artifact from the current run and commit.
 
