@@ -8,14 +8,39 @@ import { color } from '@chromatic-com/tetra';
  * click handler and the global styles for that injected markup.
  */
 const styles = /* css */ `
+  /*
+   * The pre is the horizontal scroll container, so an absolutely positioned
+   * button would scroll away with long lines. Instead, the code and the button
+   * share one grid cell that spans the full scroll width, and the button is
+   * sticky to the right edge of the visible area.
+   */
   pre:has(> .copy-code-btn) {
     position: relative;
+    display: grid;
+    /* At least as wide as the pre, or as wide as the longest line */
+    grid-template-columns: minmax(max-content, auto);
+  }
+
+  pre:has(> .copy-code-btn) > code,
+  .copy-code-btn {
+    grid-area: 1 / 1;
   }
 
   .copy-code-btn {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
+    position: sticky;
+    right: 0;
+    justify-self: end;
+    align-self: start;
+    /*
+     * Sticky positioning keeps the button at the edge of the pre's content box.
+     * Shift it into the pre's 1.5em padding so it sits 0.5rem from the corner.
+     * font-size: inherit makes em here match the pre's em.
+     */
+    font-size: inherit;
+    translate: calc(1.5em - 0.5rem) calc(0.5rem - 1.5em);
+    /* Don't make one-line code blocks taller */
+    margin-bottom: -2rem;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
     justify-content: center;
