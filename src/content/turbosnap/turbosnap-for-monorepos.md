@@ -15,8 +15,9 @@ Before tuning dependencies, confirm that your directory options point to where y
 
 <div class="aside">
 
-✨ **Try TurboSnap Helper!**
-Run our helper utility to accurately configure TurboSnap, even in monorepos—no more guesswork! [Read how you can run the utility and get instant help with your config.](/docs/turbosnap/setup#update-your-configuration-using-turbosnap-helper)
+✨ **Check your setup with `chromatic doctor`**
+Requires Chromatic CLI 18.16.0 or later. Older versions don't have `doctor` and run a regular Chromatic build instead.
+Run `npx chromatic@latest doctor` to check your TurboSnap options against what's on disk and in git, without starting a build. From the repository root, it asks which package to check when several have Chromatic set up, unless the root has its own Chromatic config file or `.storybook` folder. In CI, pass `--project <dir>`. [Learn what doctor checks and how to apply its fixes.](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor)
 
 </div>
 
