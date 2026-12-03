@@ -45,7 +45,7 @@ One exception: if your `build-storybook` script changes directory before invokin
 
 <div class="aside">
 
-✨ Run `npx @chromatic-com/turbosnap-helper` from your repository root, and it will report the correct base and config directories for your project, and can update your config file for you.
+✨ Run `npx chromatic@latest doctor` from the directory you run Chromatic in (requires Chromatic CLI 18.16.0 or later). It checks that `storybookBaseDir` and `storybookConfigDir` point to folders that exist, and that each `externals` and `untraced` glob matches files from the repository root. When `storybookConfigDir` is written relative to your repository root instead of your working directory, it offers the corrected path. [Learn what doctor checks](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor).
 
 </div>
 
@@ -134,6 +134,6 @@ Flags take precedence over config-file options, and you can supply both in the s
 
 TurboSnap is looking for your project's manifest and lockfile in the wrong place, which usually means your Storybook configuration lives in a subdirectory, and the base directory isn't set correctly.
 
-Run `npx @chromatic-com/turbosnap-helper` from your repository root to get the correct value. If you still can't determine the right path, generate a trimmed stats file and use the [`trace` utility](/docs/turbosnap/trace-utility) to see which paths TurboSnap resolves.
+With Chromatic CLI 18.16.0 or later, run `npx chromatic doctor` to check that `storybookBaseDir` and `storybookConfigDir` point to folders that exist. If you still can't determine the right path, generate a trimmed stats file and use the [`trace` utility](/docs/turbosnap/trace-utility) to see which paths TurboSnap resolves.
 
 </details>

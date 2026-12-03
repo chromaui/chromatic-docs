@@ -71,6 +71,69 @@ For Vitest, Playwright, and Cypress, we recommend installing the chromatic packa
   </TabItem>
 </Tabs>
 
+## Setting up and checking your project
+
+<div class="aside">
+
+⚠️ **`chromatic init` (step by step) and `chromatic doctor` require Chromatic CLI 18.16.0 or later.** Older versions don't have `doctor`; they treat `chromatic doctor` as a regular Chromatic build and start one if a project token is set. Before 18.16.0, `chromatic init` runs an older, shorter setup without the steps below. Check your version with `npx chromatic --version`. If `chromatic` is installed in your project, `npx` runs that version; `npx chromatic@latest <command>` runs the newest release instead.
+
+</div>
+
+### `chromatic init`
+
+```shell
+npx chromatic init
+```
+
+`init` sets up Chromatic in your repository, step by step:
+
+1. Finds your Storybook, or your Vitest, Playwright, or Cypress config. If the repository has several, it asks which one to set up.
+2. Asks for your project token (or uses `CHROMATIC_PROJECT_TOKEN`) and checks it. In a terminal, it offers to save a token you enter to a gitignored `.env` file. It never writes the token to `package.json` or the config file.
+3. Writes `chromatic.config.json`. When you already have one, it shows the change and asks before editing it.
+4. Shows the change to `package.json` that adds the `chromatic` package and a `chromatic` script, asks, then runs one install. If a script already runs `chromatic`, it uses that one.
+5. Adds Chromatic's log and report files to `.gitignore`.
+6. Runs the [`chromatic doctor`](#chromatic-doctor) checks and offers their fixes, including turning on TurboSnap.
+
+`init` doesn't set up CI. It ends with the command for your first build and a link to the [CI setup steps](/docs/ci).
+
+| Flag                            | Description                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------------- |
+| `--project <dir>`               | The package to set up, when the repository has several                                      |
+| `--framework`, `-f <name>`      | `storybook`, `playwright`, `cypress`, or `vitest`, when detection picks the wrong one       |
+| `--project-token`, `-t <token>` | Use this token instead of asking                                                            |
+| `--skip-install`                | Edit `package.json` without running the install                                             |
+| `--dry-run`                     | Show what would change without writing anything                                             |
+| `--yes`, `-y`                   | Accept every default and change without asking, except fixes that ask how CI runs Chromatic |
+
+Without a terminal, such as in CI, `init` never waits for input: it makes the changes and applies the `doctor` fixes that don't ask a question.
+
+### `chromatic doctor`
+
+```shell
+npx chromatic doctor
+```
+
+`doctor` checks your Chromatic setup without starting a build and without calling Chromatic. It loads your options the same way a build does, including flags such as `--config-file` or `--only-changed`, and reports in three sections:
+
+- **Project**: whether your config file loads, whether Chromatic will find your Storybook (or the prebuilt Storybook you upload) or your Vitest, Playwright, or Cypress config, your build script, and whether `chromatic` is a dependency. When it is, doctor shows the installed version and how far behind the latest release it is (`--skip-update-check` skips that lookup).
+- **Configuration**: whether TurboSnap is on, whether options such as `storybookConfigDir` and `storybookBaseDir` match what's on disk, and whether each `externals` and `untraced` glob matches files. It also warns when the project token is in the config file. See [what doctor checks for TurboSnap](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor).
+- **Git and token**: whether you're in a git repository with full history, and whether a project token is set. A missing token is a warning, not a failure.
+
+Run it from the project you run Chromatic in. From a monorepo root, doctor looks for packages with Chromatic set up (a Chromatic config file or a script that runs `chromatic`). If it finds several, it asks which one to check. Without a terminal, such as in CI, it lists them and stops, so pass `--project <dir>`. If the root has its own Chromatic config file or `.storybook` folder, doctor checks the root.
+
+| Flag              | Description                                                                                                                                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--project <dir>` | Check only this project                                                                                                                                                                                                                                |
+| `--fix`           | Offer each fix one at a time, showing the change and asking before applying it. Without a terminal, fixes are listed, not applied                                                                                                                      |
+| `--yes`, `-y`     | With `--fix`, apply every fix without asking, except fixes that need an answer from you, such as how CI runs Chromatic or whether to update `chromatic` to a new major version. For each one it skips, it prints the `--apply` command that answers it |
+| `--apply <id>`    | Apply the fix with this ID from the report, answering yes to its question. Implies `--fix`; repeat it to apply several                                                                                                                                 |
+
+| Exit code | Description                                                                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `0`       | No check failed (warnings only)                                                                                        |
+| `1`       | A check failed                                                                                                         |
+| `2`       | Nothing to check, `--project` is needed, or `--apply` names a fix the project doesn't offer and isn't already in place |
+
 ## Configuring the CLI
 
 Chromatic CLI can be configured through options in `./chromatic.config.json` file (recommended) placed at the root of your project folder and/or by passing CLI flags.
@@ -190,6 +253,8 @@ For local builds with the [Visual Tests addon](/docs/visual-tests-addon/), your 
 ---
 
 ## Troubleshooting
+
+Before you dig into a specific error, run [`npx chromatic@latest doctor`](#chromatic-doctor) (CLI 18.16.0 or later) to check your setup without starting a build.
 
 <details>
 <summary> I see "Chromatic: Failed to publish. Reason: self-signed certificate in certificate chain" when running the CLI on my machine.</summary>
