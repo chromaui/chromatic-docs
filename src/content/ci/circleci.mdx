@@ -373,9 +373,9 @@ Additional paralellization can be achieved when configuring your workflow to run
 
 </div>
 
-### Enable TurboSnap
+### TurboSnap
 
-TurboSnap is an advanced Chromatic feature implemented to improve the build time for large projects, disabled by default once you add Chromatic to your CI environment. To enable it, you'll need to adjust your existing workflow and run the `chromatic` command with the `--only-changed` flag as follows:
+[TurboSnap](/docs/turbosnap) speeds up builds by capturing only the stories your code changes affect. It's on by default in Chromatic CLI 19.0.0 and later, so your workflow doesn't need any changes. To turn it off, run the `chromatic` command with the `--no-only-changed` flag as follows:
 
 ```yml title=".circleci/config.yml"
 # Other required configuration
@@ -389,14 +389,14 @@ jobs:
     steps:
       # Other job steps
 
-      # 👇 Enables Chromatic's TurboSnap feature.
-      - run: npx chromatic --only-changed
+      # 👇 Turns off Chromatic's TurboSnap feature.
+      - run: npx chromatic --no-only-changed
 # Workflows here
 ```
 
 <div class="aside">
 
-TurboSnap is highly customizable and can be configured to fit your requirements. For more information, read our [documentation](/docs/turbosnap).
+TurboSnap is highly customizable and can be configured to fit your requirements. For more information, read our [documentation](/docs/turbosnap/setup). On Chromatic CLI versions before 19.0.0, TurboSnap is off unless you add the `--only-changed` flag.
 
 </div>
 

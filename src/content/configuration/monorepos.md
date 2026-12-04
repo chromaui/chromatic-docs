@@ -127,7 +127,7 @@ The `--untraced` CLI flag can be used to ignore all changes outside of a package
 Note that the glob pattern starts at the repository's root directory, not in the `UI` package directory. You can also specify `--untraced` multiple times to include multiple glob patterns. Setting the GitHub Action's `workingDir` input does not change that, and other path options resolve differently — see [TurboSnap config paths](/docs/turbosnap/config-paths).
 
 ```shell
-npx chromatic --only-changed --untraced=package.json,yarn.lock --exit-zero-on-changes
+npx chromatic --untraced=package.json,yarn.lock --exit-zero-on-changes
 ```
 
 Some monorepo setups manage third-party dependencies at the root level (so all dependencies in the monorepo have consistent versions). You may wish to ignore these root-level files (e.g., lockfile) to avoid unnecessary snapshots, but be aware that changes can go unnoticed.
@@ -172,6 +172,6 @@ When using an existing project that is part of the monorepo and [requiring PR ch
 <details>
 <summary>Why is my monorepo project triggering a full rebuild?</summary>
 
-If TurboSnap is enabled in a monorepo project, [file changes](/docs/turbosnap#full-rebuilds) that affect one package will automatically trigger a full rebuild across all related projects when running Chromatic. Read more about how to ignore changes in unrelated packages [above](#with-turbosnap).
+If TurboSnap is on in a monorepo project, [file changes](/docs/turbosnap#full-rebuilds) that affect one package will automatically trigger a full rebuild across all related projects when running Chromatic. Read more about how to ignore changes in unrelated packages [above](#with-turbosnap).
 
 </details>

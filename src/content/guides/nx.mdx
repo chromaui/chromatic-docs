@@ -232,7 +232,7 @@ Once you've set up the project in Chromatic for your shared Storybook and publis
 
 ## Configure TurboSnap across your workspace
 
-To use TurboSnap in an Nx project, you'll need to make sure you're passing `webpackStatsJson` as an option for `build-storybook`. You can set this as a default by updating `nx.json` to include the following target default for `build-storybook`:
+TurboSnap is on by default in Chromatic CLI 19.0.0 and later. Because Nx builds Storybook before Chromatic runs, TurboSnap needs the stats file that `build-storybook` writes. Without it, Chromatic warns and captures every story. Make sure you're passing `webpackStatsJson` as an option for `build-storybook`. You can set this as a default by updating `nx.json` to include the following target default for `build-storybook`:
 
 ```json title="nx.json"
 {
@@ -246,7 +246,7 @@ To use TurboSnap in an Nx project, you'll need to make sure you're passing `webp
 }
 ```
 
-You'll also want to update `targetDefaults.chromatic.options.commands.command` to include `--only-changed`:
+Then point `targetDefaults.chromatic.options.commands.command` at the prebuilt Storybook:
 
 ```json title="nx.json"
 {
@@ -256,7 +256,7 @@ You'll also want to update `targetDefaults.chromatic.options.commands.command` t
       "options": {
         "commands": [
           {
-            "command": "npx chromatic --exit-zero-on-changes --storybook-build-dir={projectRoot}/storybook-static --storybook-base-dir={projectRoot} --storybook-config-dir={projectRoot}/.storybook --no-interactive --auto-accept-changes=main --only-changed",
+            "command": "npx chromatic --exit-zero-on-changes --storybook-build-dir={projectRoot}/storybook-static --storybook-base-dir={projectRoot} --storybook-config-dir={projectRoot}/.storybook --no-interactive --auto-accept-changes=main",
             "description": "Chromatic will automatically build Storybook before running."
           }
         ]
@@ -272,7 +272,7 @@ You'll also want to update `targetDefaults.chromatic.options.commands.command` t
 }
 ```
 
-The `--only-changed` flag enables TurboSnap, speeding up your UI testing. [Learn more about TurboSnap](/docs/turbosnap).
+On Chromatic CLI versions before 19.0.0, add `--only-changed` to this command to turn TurboSnap on. [Learn more about TurboSnap](/docs/turbosnap).
 
 ## Workaround: Updating globals in composed Storybooks
 

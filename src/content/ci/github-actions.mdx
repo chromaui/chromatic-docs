@@ -521,9 +521,9 @@ jobs:
           workingDir: packages/project_2
 ```
 
-### Enable TurboSnap
+### TurboSnap
 
-TurboSnap is an advanced Chromatic feature designed to improve build times for large projects. By default, it is disabled in your CI environment. To enable it, add the `onlyChanged` option to the workflow as follows:
+[TurboSnap](/docs/turbosnap) speeds up builds by capturing only the stories your code changes affect. It's on by default in Chromatic CLI 19.0.0 and later, so your workflow doesn't need any changes. To turn it off, set the `onlyChanged` option to `false`:
 
 ```yml title=".github/workflows/chromatic.yml"
 jobs:
@@ -535,12 +535,12 @@ jobs:
         uses: chromaui/action@latest
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-          onlyChanged: true # 👈 Required option to enable TurboSnap
+          onlyChanged: false # 👈 Turns off TurboSnap
 ```
 
 <div class="aside">
 
-TurboSnap is highly customizable and can be configured to fit your requirements. For more information, read our [documentation](/docs/turbosnap). If you're combining `onlyChanged` with `workingDir`, check [TurboSnap config paths](/docs/turbosnap/config-paths) — `workingDir` changes the base for some path options but not others.
+TurboSnap is highly customizable and can be configured to fit your requirements. For more information, read our [documentation](/docs/turbosnap/setup). On Chromatic CLI versions before 19.0.0, TurboSnap is off unless you set `onlyChanged: true`. If you're using TurboSnap with `workingDir`, check [TurboSnap config paths](/docs/turbosnap/config-paths) — `workingDir` changes the base for some path options but not others.
 
 </div>
 
@@ -560,7 +560,6 @@ jobs:
         uses: chromaui/action@latest
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-          onlyChanged: true # 👈 Required option to enable TurboSnap
           externals: packages/(icons/icons|tokens/src)/**
 ```
 
@@ -573,7 +572,6 @@ Multiple file patterns can also be provided as follows:
   uses: chromaui/action@latest
   with:
     projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-    onlyChanged: true # 👈 Required option to enable TurboSnap
     externals: |
       *.sass
       public/**

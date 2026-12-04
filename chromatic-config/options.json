@@ -114,7 +114,7 @@
     "name": "Externals",
     "option": "externals",
     "flag": "--externals",
-    "description": "Disable [TurboSnap](/docs/turbosnap) when any of these files have changed since the baseline build.<br/>Requires `onlyChanged`.",
+    "description": "Disable [TurboSnap](/docs/turbosnap) when any of these files have changed since the baseline build.<br/>Can't be used when `onlyChanged` is `false`.",
     "type": "array of glob",
     "example": "`\"my-folder/**\"`",
     "supports": ["CLI", "GitHub Action", "Config File"]
@@ -201,10 +201,10 @@
     "name": "Only changed",
     "option": "onlyChanged",
     "flag": "--only-changed",
-    "description": "Enables [TurboSnap](/docs/turbosnap).<br/>Runs Chromatic for stories affected by files and dependencies that have changed since the baseline build, including the specified branch if provided.",
+    "description": "Controls [TurboSnap](/docs/turbosnap), which is on by default for Storybook builds in CLI 19.0.0+. Turn it off with `false` or `--no-only-changed`.<br/>Runs Chromatic for stories affected by files and dependencies that have changed since the baseline build. Pass a branch glob to use TurboSnap only on matching branches.",
     "type": ["glob", "boolean"],
-    "example": "`true`",
-    "default": false,
+    "example": "`false` or `\"!(main)\"`",
+    "defaultComment": "`true` for Storybook builds. `false` for Vitest, Playwright, and Cypress builds, and with `onlyStoryFiles`, `onlyStoryNames`, or `buildCommand`. CLI versions before 19.0.0 default to `false`.",
     "supports": ["CLI", "GitHub Action", "Config File"]
   },
   {
@@ -300,7 +300,7 @@
     "name": "Storybook base directory",
     "option": "storybookBaseDir",
     "flag": "--storybook-base-dir",
-    "description": "Relative path from repository root to Storybook project root.<br/>Use with `onlyChanged` and `storybookBuildDir` when your Storybook is located in a subdirectory of your repository.",
+    "description": "Relative path from repository root to Storybook project root.<br/>Use with [TurboSnap](/docs/turbosnap) and `storybookBuildDir` when your Storybook is located in a subdirectory of your repository.",
     "type": "string",
     "example": "`\"src/ui\"`",
     "supports": ["CLI", "GitHub Action", "Config File"]
@@ -319,7 +319,7 @@
     "name": "Storybook config directory",
     "option": "storybookConfigDir",
     "flag": "--storybook-config-dir",
-    "description": "Relative path from where you run Chromatic to your Storybook config directory.<br/>Use with `onlyChanged` and `storybookBuildDir` when using a custom [`--config-dir`](https://storybook.js.org/docs/api/cli-options#build) flag for Storybook.",
+    "description": "Relative path from where you run Chromatic to your Storybook config directory.<br/>Use with [TurboSnap](/docs/turbosnap) and `storybookBuildDir` when using a custom [`--config-dir`](https://storybook.js.org/docs/api/cli-options#build) flag for Storybook.",
     "type": "string",
     "example": "`\"storybook-config\"`",
     "default": ".storybook",
@@ -339,7 +339,7 @@
     "name": "Trace changed",
     "option": "traceChanged",
     "flag": "--trace-changed",
-    "description": "Print dependency trace for changed files to affected story files. Set to \"expanded\" to list individual modules.<br/>Requires `onlyChanged`.",
+    "description": "Print dependency trace for changed files to affected story files. Set to \"expanded\" to list individual modules.<br/>Can't be used when `onlyChanged` is `false`.",
     "type": ["string", "boolean"],
     "example": "`\"expanded\"` or `true`",
     "default": false,
@@ -358,7 +358,7 @@
     "name": "Untraced",
     "option": "untraced",
     "flag": "--untraced",
-    "description": "Disregard these files and their dependencies when tracing dependent stories for [TurboSnap](/docs/turbosnap).<br/>Requires `onlyChanged`.",
+    "description": "Disregard these files and their dependencies when tracing dependent stories for [TurboSnap](/docs/turbosnap).<br/>Can't be used when `onlyChanged` is `false`.",
     "type": "array of glob",
     "example": "`\"my-folder/**\"`",
     "supports": ["CLI", "GitHub Action", "Config File"]
