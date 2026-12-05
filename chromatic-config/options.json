@@ -201,7 +201,7 @@
     "name": "Only changed",
     "option": "onlyChanged",
     "flag": "--only-changed",
-    "description": "Controls [TurboSnap](/docs/turbosnap), which is on by default for Storybook builds in CLI 19.0.0+. Turn it off with `false` or `--no-only-changed`.<br/>Runs Chromatic for stories affected by files and dependencies that have changed since the baseline build. Pass a branch glob to use TurboSnap only on matching branches.",
+    "description": "Controls [TurboSnap](/docs/turbosnap), which is on by default for Storybook builds in CLI 19.0.0+. Turn it off with `false` or `--no-only-changed`.<br/>Runs Chromatic for tests affected by files and dependencies that have changed since the baseline build. Pass a branch glob to use TurboSnap only on matching branches.",
     "type": ["glob", "boolean"],
     "example": "`false` or `\"!(main)\"`",
     "defaultComment": "`true` for Storybook builds. `false` for Vitest, Playwright, and Cypress builds, and with `onlyStoryFiles`, `onlyStoryNames`, or `buildCommand`. CLI versions before 19.0.0 default to `false`.",

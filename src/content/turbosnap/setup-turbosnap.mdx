@@ -9,7 +9,7 @@ import { YouTubeCallout } from '../../components/YouTubeCallout';
 
 # Setup TurboSnap
 
-TurboSnap is on by default for Storybook builds in Chromatic CLI 19.0.0 and later. You don't need to add a flag. Chromatic tests the stories that may have been affected by the Git changes since the last build and copies the rest from their baselines. Depending on your project setup, you may need [additional configuration](#configure).
+TurboSnap is on by default for Storybook builds in Chromatic CLI 19.0.0 and later. You don't need to add a flag. Chromatic captures the tests that may have been affected by the Git changes since the last build and copies the rest from their baselines. Depending on your project setup, you may need [additional configuration](#configure).
 
 <div class="aside">
 
@@ -28,7 +28,7 @@ TurboSnap is on by default for Storybook builds in Chromatic CLI 19.0.0 and late
 - For GitHub Actions: run on `push` rather than `pull_request` ([learn more](#github-pull_request-triggers))
 - UI Tests should be enabled
 
-A new project captures every story on its first 10 completed CI builds. After that, TurboSnap turns on by itself. You don't need to change anything.
+A new project captures every test on its first 10 completed CI builds. After that, TurboSnap turns on by itself. You don't need to change anything.
 
 Completed CI builds include errored, canceled, and skipped builds recorded in Chromatic. Builds still being published, prepared, or tested don't count.
 
@@ -50,11 +50,11 @@ TurboSnap is on by default for Storybook builds, with these exceptions:
 
 To use TurboSnap with Vitest or a custom `--build-command`, turn it on with `--only-changed`. TurboSnap can't trace Playwright or Cypress tests.
 
-When TurboSnap is on by default but can't run on a build, Chromatic captures every story instead of failing the build. For example, a [prebuilt Storybook](#turbosnap-with-prebuilt-storybook-using-webpack) without a `preview-stats.json` file prints a warning and runs a full build. If you turn TurboSnap on yourself with `--only-changed`, the same problem fails the build instead.
+When TurboSnap is on by default but can't run on a build, Chromatic captures every test instead of failing the build. For example, a [prebuilt Storybook](#turbosnap-with-prebuilt-storybook-using-webpack) without a `preview-stats.json` file prints a warning and runs a full build. If you turn TurboSnap on yourself with `--only-changed`, the same problem fails the build instead.
 
 ## Turn TurboSnap off
 
-To turn TurboSnap off and capture every story on every build, pass `--no-only-changed` (or `--only-changed=false`) to the CLI:
+To turn TurboSnap off and capture every test on every build, pass `--no-only-changed` (or `--only-changed=false`) to the CLI:
 
 ```json title="package.json"
 {
@@ -216,7 +216,7 @@ You must pass `webpackStatsJson` as a [prop to options](https://nx.dev/nx-api/st
 <details>
 <summary>How can I fail the CI pipeline if `preview-stats.json` file is missing?</summary>
 
-When TurboSnap is on by default and the `preview-stats.json` is missing, Chromatic doesn't fail the build. Instead, it issues a warning and runs a full build that captures every story.
+When TurboSnap is on by default and the `preview-stats.json` is missing, Chromatic doesn't fail the build. Instead, it issues a warning and runs a full build that captures every test.
 You can add an explicit verification step to your CI pipeline to fail the entire job if the file is not found, and you don't want to run full builds.
 
 To achieve this, build Storybook in a previous step and place the script below before the Chromatic command:

@@ -232,7 +232,7 @@ Once you've set up the project in Chromatic for your shared Storybook and publis
 
 ## Configure TurboSnap across your workspace
 
-TurboSnap is on by default in Chromatic CLI 19.0.0 and later. Because Nx builds Storybook before Chromatic runs, TurboSnap needs the stats file that `build-storybook` writes. Without it, Chromatic warns and captures every story. Make sure you're passing `webpackStatsJson` as an option for `build-storybook`. You can set this as a default by updating `nx.json` to include the following target default for `build-storybook`:
+TurboSnap is on by default in Chromatic CLI 19.0.0 and later. Because Nx builds Storybook before Chromatic runs, TurboSnap needs the stats file that `build-storybook` writes. Without it, Chromatic warns and captures every test. Make sure you're passing `webpackStatsJson` as an option for `build-storybook`. You can set this as a default by updating `nx.json` to include the following target default for `build-storybook`:
 
 ```json title="nx.json"
 {
