@@ -117,7 +117,6 @@ A full-featured `./chromatic.config.json` file in a CI workflow where all change
   "autoAcceptChanges": "main",
   "exitOnceUploaded": true,
   "externals": ["public/**"],
-  "onlyChanged": true,
   "skip": "dependabot/**"
 }
 ```
@@ -129,8 +128,7 @@ For unlinked projects that rely on the CI script to report build results, the re
   "$schema": "https://www.chromatic.com/config-file.schema.json",
   "projectId": "Project:...",
   "externals": ["public/**"],
-  "junitReport": true,
-  "onlyChanged": true
+  "junitReport": true
 }
 ```
 
