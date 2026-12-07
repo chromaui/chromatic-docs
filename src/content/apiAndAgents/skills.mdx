@@ -14,7 +14,7 @@ Your agent selects a skill automatically when your request fits. And skills are 
 
 ## Get the skills
 
-The [Chromatic plugin](/docs/agents#1-install-the-chromatic-plugin-for-your-agent) for Claude Code, Codex, and Cursor includes all skills. If you installed the plugin, you already have them.
+The [Chromatic plugin](/docs/agents#1-install-the-chromatic-plugin-for-your-agent) for Claude Code, the Claude app, Codex, and Cursor includes all skills. If you installed the plugin, you already have them.
 
 Without the plugin, install the skills with the [skills CLI](https://skills.sh):
 
@@ -46,6 +46,7 @@ In Claude Code, `/mcp` shows the server, its tools, and your login, and `/plugin
 To run a skill by name:
 
 - **In Claude Code,** type `/chromatic:` and the skill name, such as `/chromatic:get-latest-build`.
+- **In claude.ai or the Claude desktop app,** type `/` and pick the skill, or type `chromatic:get-latest-build` to narrow the list.
 - **In Codex,** type `$` and the name, such as `$get-latest-build`.
 - **In Claude Code, when you installed the skills with the skills CLI or copied them into your skills folder,** drop the prefix: `/get-latest-build`.
 
@@ -55,7 +56,7 @@ In Claude Code, the plugin adds two hooks so your agent checks Chromatic without
 
 The hooks only add a note for the agent. They start no build, call no Chromatic tool, change nothing in Chromatic, and send nothing to Chromatic.
 
-Codex and Cursor get no hooks from the plugin. When Codex, Cursor, or any other agent connects, the server sends it a short guide that tells it to check the build after a push, so you can still ask "I pushed. What does Chromatic say about this branch?"
+Chat in the Claude app, Codex, and Cursor get no hooks from the plugin. When one of them, or any other agent, connects, the server sends it a short guide that tells it to check the build after a push, so you can still ask "I pushed. What does Chromatic say about this branch?"
 
 ## All skills
 
