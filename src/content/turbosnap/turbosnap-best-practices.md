@@ -62,8 +62,7 @@ If your directories are not properly configured, changes to unrelated files—li
 <div class="aside">
 
 ✨ **Check your config with `chromatic doctor`**
-Requires Chromatic CLI 18.16.0 or later. Older versions don't have `doctor` and run a regular Chromatic build instead.
-Run `npx chromatic@latest doctor` from your project to check that your directory options point to folders that exist, and to apply fixes with `--fix`. [Learn what doctor checks](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor).
+Run `npx chromatic@latest doctor` from your project to check that your directory options point to folders that exist, and to apply fixes with `--fix`. It requires Chromatic CLI 18.16.0 or later. Older versions don't have `doctor` and run a regular Chromatic build instead. [Learn what doctor checks](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor).
 
 </div>
 

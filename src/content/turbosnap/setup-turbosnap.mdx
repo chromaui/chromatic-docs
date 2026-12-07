@@ -88,7 +88,7 @@ Jump to the [recipes](#recipes) section for more information.
 
 ### Check your configuration with `chromatic doctor`
 
-`chromatic doctor` checks your Chromatic setup without starting a build. It loads your options the same way a build does, then reports whether each one matches what's on disk and in git.
+`chromatic doctor` checks your Chromatic setup without starting a build. It loads your options the same way a build does, then reports whether each one matches what's on disk and in Git.
 
 <div class="aside">
 
@@ -102,14 +102,14 @@ Run it from the project you run Chromatic in:
 npx chromatic doctor
 ```
 
-If you set up Chromatic with `npx chromatic init`, the setup ends by running these same checks and offering the same fixes.
+If you set up Chromatic with [`npx chromatic init`](/docs/cli#chromatic-init), the setup ends by running these same checks and offering the same fixes.
 
 The report has three sections (Project, Configuration, and Git and token) and ends with a summary line. For TurboSnap, it checks that:
 
 - TurboSnap (`onlyChanged`) is on, including for the branch you're on
 - `storybookConfigDir` and `storybookBaseDir` point to folders that exist. When `storybookConfigDir` is written relative to your repository root but Chromatic runs from a subdirectory, doctor offers the corrected path
 - each `externals` and `untraced` glob matches at least one file from your repository root. When one doesn't, doctor suggests a glob that does
-- your clone has full git history, not a shallow one
+- your clone has full Git history, not a shallow one
 
 If you build Storybook with `--stats-json`, doctor also reads the stats file. It shows which files your Storybook preview reaches, since a change to any of them recaptures every story. It also lists stylesheets, images, and fonts that TurboSnap can't see, so you can add them to `externals`. Doctor never builds Storybook itself; without a stats file, it tells you how to make one.
 

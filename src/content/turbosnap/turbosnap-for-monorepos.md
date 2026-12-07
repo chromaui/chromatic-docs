@@ -16,8 +16,7 @@ Before tuning dependencies, confirm that your directory options point to where y
 <div class="aside">
 
 ✨ **Check your setup with `chromatic doctor`**
-Requires Chromatic CLI 18.16.0 or later. Older versions don't have `doctor` and run a regular Chromatic build instead.
-Run `npx chromatic@latest doctor` to check your TurboSnap options against what's on disk and in git, without starting a build. From the repository root, it asks which package to check when several have Chromatic set up, unless the root has its own Chromatic config file or `.storybook` folder. In CI, pass `--project <dir>`. [Learn what doctor checks and how to apply its fixes.](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor)
+Run `npx chromatic@latest doctor` to check your TurboSnap options against what's on disk and in Git, without starting a build. It requires Chromatic CLI 18.16.0 or later. Older versions don't have `doctor` and run a regular Chromatic build instead. From the repository root, it asks which package to check when several have Chromatic set up, unless the root has its own Chromatic config file or `.storybook` folder. In CI, pass `--project <dir>`. [Learn what doctor checks and how to apply its fixes.](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor)
 
 </div>
 

@@ -75,7 +75,7 @@ For Vitest, Playwright, and Cypress, we recommend installing the chromatic packa
 
 <div class="aside">
 
-⚠️ **`chromatic init` (step by step) and `chromatic doctor` require Chromatic CLI 18.16.0 or later.** Older versions don't have `doctor`; they treat `chromatic doctor` as a regular Chromatic build and start one if a project token is set. Before 18.16.0, `chromatic init` runs an older, shorter setup without the steps below. Check your version with `npx chromatic --version`. If `chromatic` is installed in your project, `npx` runs that version; `npx chromatic@latest <command>` runs the newest release instead.
+⚠️ **`chromatic doctor` and the step-by-step `chromatic init` require Chromatic CLI 18.16.0 or later.** Older versions don't have `doctor`; they treat `chromatic doctor` as a regular Chromatic build and start one if a project token is set. Before 18.16.0, `chromatic init` runs an older, shorter setup without the steps below. Check your version with `npx chromatic --version`. If `chromatic` is installed in your project, `npx` runs that version; `npx chromatic@latest <command>` runs the newest release instead.
 
 </div>
 
@@ -117,7 +117,7 @@ npx chromatic doctor
 
 - **Project**: whether your config file loads, whether Chromatic will find your Storybook (or the prebuilt Storybook you upload) or your Vitest, Playwright, or Cypress config, your build script, and whether `chromatic` is a dependency. When it is, doctor shows the installed version and how far behind the latest release it is (`--skip-update-check` skips that lookup).
 - **Configuration**: whether TurboSnap is on, whether options such as `storybookConfigDir` and `storybookBaseDir` match what's on disk, and whether each `externals` and `untraced` glob matches files. It also warns when the project token is in the config file. See [what doctor checks for TurboSnap](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor).
-- **Git and token**: whether you're in a git repository with full history, and whether a project token is set. A missing token is a warning, not a failure.
+- **Git and token**: whether you're in a Git repository with full history, and whether a project token is set. A missing token is a warning, not a failure.
 
 Run it from the project you run Chromatic in. From a monorepo root, doctor looks for packages with Chromatic set up (a Chromatic config file or a script that runs `chromatic`). If it finds several, it asks which one to check. Without a terminal, such as in CI, it lists them and stops, so pass `--project <dir>`. If the root has its own Chromatic config file or `.storybook` folder, doctor checks the root.
 
