@@ -1,6 +1,6 @@
 ---
 title: Chromatic for agents
-description: Let your coding agent read your Chromatic builds and fix what it finds. Install the Chromatic plugin for Claude Code, the Claude app, Codex, or Cursor, or add the skills to any agent.
+description: Let your coding agent read your Chromatic builds and fix what it finds. Install the Chromatic plugin for Claude Code, Codex, or Cursor, or add the skills to any agent.
 sidebar: { order: 0, label: 'Chromatic for agents' }
 ---
 
@@ -15,7 +15,7 @@ It has four parts:
 
 - **[Chromatic MCP server](/docs/mcp)** connects your coding agent to your Chromatic account.
 - **[Skills](/docs/skills)** teach your agent workflows such as fixing accessibility violations or reviewing visual changes.
-- **[Plugins](#1-install-the-chromatic-plugin-for-your-agent)** for Claude Code, the Claude app, Codex, and Cursor bundle the server and skills into a single package.
+- **[Plugins](#1-install-the-chromatic-plugin-for-your-agent)** for Claude Code, Codex, and Cursor bundle the server and skills into a single package.
 
 ![Your coding agent, such as Claude Code or Codex, uses the Chromatic plugin's skills and MCP server, which call the Chromatic API to read builds, tests, and accessibility results](../../images/agents-mcp-skills-plugins-api.png)
 
@@ -28,24 +28,13 @@ The plugin is the recommended starting point: it configures the MCP server, inst
 <Tabs>
   <TabItem label="Claude Code">
     ```shell
-    claude plugin install chromatic@claude-plugins-official
+    claude plugin marketplace add chromaui/chromatic-plugins
+    claude plugin install chromatic@chromatic
     ```
-
-    Chromatic is listed in Anthropic's official plugin marketplace, which Claude Code adds the first time you start a session. If the command can't find the marketplace, run `claude plugin marketplace add anthropics/claude-plugins-official` first. You can also run `/plugin` in a session, open **Discover**, and search for Chromatic.
 
     Then start a session, run `/mcp`, choose **chromatic**, and approve the request in your browser. In the Claude Code desktop app, send any first message, such as "hi", before you run `/mcp`.
 
     `claude mcp list` should show `plugin:chromatic:chromatic`.
-
-  </TabItem>
-  <TabItem label="Claude app">
-    In claude.ai or the Claude desktop app, open [**Customize » Plugins**](https://claude.ai/customize/plugins), find **Chromatic**, and select **Add**. Then connect the Chromatic connector from the plugin's page and approve the request on chromatic.com.
-
-    The plugin is saved to your Claude account, so it works in chat, Cowork, and Claude Code sessions signed in to the same account. Chat doesn't run the plugin's hooks, so your agent checks the build when you ask.
-
-    <div class="aside">
-      Directory plugins are available on Pro, Max, Ultra, Team, and Enterprise plans. On a Team or Enterprise plan, an Owner adds the plugin's connector for the organization. If you don't see Chromatic, ask an Owner whether the directory is turned on for your organization.
-    </div>
 
   </TabItem>
   <TabItem label="ChatGPT and Codex">
@@ -143,7 +132,7 @@ It finds quarantined and unstable stories, fixes what makes them render differen
 ## Next steps
 
 - [**Run Chromatic with cloud agents:**](/docs/cloud-agents) Let the agents in your software factory check the UI on every pull request they open.
-- [**Connect another agent by hand:**](/docs/mcp#add-the-mcp-server-by-hand) Add only the Chromatic MCP server, without the plugin, to any agent that logs in with CIMD.
+- [**Connect another agent by hand:**](/docs/mcp#add-the-mcp-server-by-hand) Add the Chromatic MCP server to Claude Desktop, claude.ai, or any agent that logs in with CIMD.
 - [**Build your own workflows with the API:**](/docs/api) Query builds, tests, and accessibility results from your own scripts, bots, and dashboards.
 - [**Use the Chromatic API**](/docs/api) directly to build custom agent workflows and pull data into internal dashboards.
 
@@ -155,24 +144,18 @@ It finds quarantined and unstable stories, fixes what makes them render differen
 
 <summary>How do I update the plugin?</summary>
 
+Refresh the marketplace, update the plugin, then restart your session.
+
 <Tabs>
   <TabItem label="Claude Code">
 
-    Plugins from Anthropic's official marketplace update automatically. When Claude Code says `Plugin updated: chromatic`, run `/reload-plugins` or restart your session. To update right away:
-
     ```shell
-    claude plugin update chromatic@claude-plugins-official
+    claude plugin marketplace update chromatic
+    claude plugin update chromatic@chromatic
     ```
 
   </TabItem>
-  <TabItem label="Claude app">
-
-    Plugins from the directory update on your Claude account for you.
-
-  </TabItem>
   <TabItem label="Codex">
-
-    If you installed from the command line, refresh the marketplace and reinstall the plugin, then restart your session:
 
     ```shell
     codex plugin marketplace upgrade chromatic
@@ -183,7 +166,7 @@ It finds quarantined and unstable stories, fixes what makes them render differen
   </TabItem>
 </Tabs>
 
-To check your version in Claude Code, run `claude plugin list` and look for `chromatic@claude-plugins-official`.
+To check your version in Claude Code, run `claude plugin list` and look for `chromatic@chromatic`.
 
 </details>
 
@@ -195,18 +178,12 @@ To check your version in Claude Code, run `claude plugin list` and look for `chr
   <TabItem label="Claude Code">
 
     ```shell
-    claude plugin uninstall chromatic@claude-plugins-official
+    claude plugin uninstall chromatic@chromatic
+    claude plugin marketplace remove chromatic
     ```
 
   </TabItem>
-  <TabItem label="Claude app">
-
-    Open [your plugins](https://claude.ai/customize/plugins/yours), select **Chromatic**, and remove it.
-
-  </TabItem>
   <TabItem label="Codex">
-
-    If you installed from the command line:
 
     ```shell
     codex plugin remove chromatic@chromatic
@@ -223,23 +200,5 @@ To check your version in Claude Code, run `claude plugin list` and look for `chr
 <summary>Why does Chromatic show up twice in my MCP list?</summary>
 
 You have it as a connector or a server you added by hand, and as a plugin. This is harmless. To keep only the plugin's server, run `claude mcp remove chromatic` or `codex mcp remove chromatic`, or remove the connector.
-
-You may also have the plugin twice in Claude Code: once from the Chromatic marketplace and once from Anthropic's official marketplace or your Claude account. See [I installed the plugin from the Chromatic marketplace](#switch-to-the-official-marketplace).
-
-</details>
-
-<details id="switch-to-the-official-marketplace">
-
-<summary>I installed the plugin from the Chromatic marketplace. Do I need to switch?</summary>
-
-If `claude plugin list` shows `chromatic@chromatic`, you installed it from `chromaui/chromatic-plugins` before Chromatic was listed in Anthropic's official marketplace. Switch to get automatic updates:
-
-```shell
-claude plugin uninstall chromatic@chromatic
-claude plugin marketplace remove chromatic
-claude plugin install chromatic@claude-plugins-official
-```
-
-Then run `/mcp`, choose **chromatic**, and approve the request in your browser if it asks.
 
 </details>

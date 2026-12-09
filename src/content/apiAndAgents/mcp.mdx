@@ -31,13 +31,13 @@ For other limitations, see [What can't the MCP server do?](#what-it-wont-do)
 
 ## Install with the plugin
 
-The Chromatic plugin for Claude Code, the Claude app, Codex, and Cursor is the recommended way to set up the server. It handles the configuration and installs the [skills](/docs/skills) too. In Claude Code it also adds hooks that check your build after you push.
+The Chromatic plugin for Claude Code, Codex, and Cursor is the recommended way to set up the server. It handles the configuration and installs the [skills](/docs/skills) too. In Claude Code it also adds hooks that check your build after you push.
 
 See [Install the Chromatic plugin for your agent](/docs/agents#1-install-the-chromatic-plugin-for-your-agent) for detailed instructions.
 
 ## Add the MCP server by hand
 
-Adding the server by hand gives your agent the tools but not the skills. Use it when your agent can't use plugins or when you want only the tools.
+Adding the server by hand gives your agent the tools but not the skills. Use it when your agent can't use plugins or when you want the server in Claude Desktop or claude.ai.
 
 <details id="claude-code">
 
@@ -68,7 +68,7 @@ Approve the request in your browser. `codex mcp list` should show OAuth next to 
 
 <summary>Claude Desktop and claude.ai</summary>
 
-This adds the server as a connector, which gives you the tools. To get the skills too, [add the Chromatic plugin](/docs/agents#1-install-the-chromatic-plugin-for-your-agent) from **Customize » Plugins** instead.
+This adds the server as a connector, which gives you the tools.
 
 1. Open **Customize » Connectors**, click **+**, and choose **Add custom connector**.
 2. Enter `https://mcp.chromatic.com/mcp`. Leave the OAuth client ID and secret empty.
@@ -88,9 +88,9 @@ Connectors run from Anthropic's cloud. `mcp.chromatic.com` and `www.chromatic.co
 
 <summary>ChatGPT app</summary>
 
-The ChatGPT app shares its setup with the Codex CLI. The easiest way to connect it is to install the Chromatic plugin from **Customize » Plugins** in ChatGPT, which adds the server and the skills. See [Install the Chromatic plugin for your agent](/docs/agents#1-install-the-chromatic-plugin-for-your-agent).
+The easiest way to connect ChatGPT is to install the Chromatic plugin from **Customize » Plugins**, which adds the server and the skills. See [Install the Chromatic plugin for your agent](/docs/agents#1-install-the-chromatic-plugin-for-your-agent).
 
-To add only the server:
+To add only the server, use the Codex CLI setup, which the ChatGPT app shares:
 
 1. Run the two commands under [Codex](#codex).
 2. Quit and reopen the app, then pick **Codex** in the sidebar.
@@ -178,7 +178,7 @@ Chromatic builds and tests the server with these clients:
 - **Claude Code (terminal and desktop app):** the plugin, skills, and hooks.
 - **Codex CLI and the ChatGPT app:** the plugin and skills, no hooks. Install the plugin from **Customize » Plugins** in ChatGPT, or from the Chromatic marketplace in the Codex CLI.
 - **Cursor:** the plugin and skills, no hooks. On a Teams or Enterprise plan, an admin imports the plugin once from `https://github.com/chromaui/chromatic-plugins` in the team marketplace settings. Each person then installs **chromatic** from **Customize** and signs in to Chromatic in the browser the first time the agent calls a tool.
-- **claude.ai, the Claude desktop app, and Cowork:** the plugin and skills from **Customize » Plugins**. Chat doesn't run hooks.
+- **Claude Desktop and claude.ai:** the tools only, with no plugin, skills, or hooks.
 
 Any other agent that logs in with CIMD can connect; see [Other agents](#other-agents).
 
