@@ -811,7 +811,7 @@ Scopes follow a `subject:action` pattern. Requesting a scope grants access to th
 | Scope            | What it unlocks                                                                                              |
 | ---------------- | ------------------------------------------------------------------------------------------------------------ |
 | `user:read`      | `viewer` query: name, username, avatar, project count                                                        |
-| `account:read`   | `account` query: account name, avatar, projects list, usage                                                  |
+| `account:read`   | `account` query: account name, avatar, projects list, usage, billing periods                                 |
 | `account:write`  | `account.subscription` field: billing and plan details                                                       |
 | `project:read`   | `project` query: project metadata, branch names, last build                                                  |
 | `project:write`  | Write operations on projects, currently creating a project (`projectCreate`)                                 |
