@@ -37,7 +37,13 @@ The plugin is the recommended starting point: it configures the MCP server, inst
     `claude mcp list` should show `plugin:chromatic:chromatic`.
 
   </TabItem>
-  <TabItem label="Codex">
+  <TabItem label="ChatGPT and Codex">
+    In ChatGPT, open **Customize » Plugins**, find **Chromatic**, and select **Install plugin**. You can also open the [Chromatic plugin listing](https://chatgpt.com/plugins/plugin_asdk_app_6aeb7dd086b48191b4e29dd20cdb09c5) directly. The plugin adds the Chromatic MCP server and its skills. Approve the Chromatic request in your browser the first time your agent calls a tool.
+
+    The plugin is saved to your ChatGPT account, so Codex picks it up when you sign in with the same account. Sign in with a ChatGPT account, not an API key, or Codex shows no plugins.
+
+    To install it in the Codex CLI from the Chromatic marketplace instead:
+
     ```shell
     codex plugin marketplace add chromaui/chromatic-plugins
     codex plugin add chromatic@chromatic
@@ -51,8 +57,6 @@ The plugin is the recommended starting point: it configures the MCP server, inst
     </div>
 
     Approve the request in your browser. `codex mcp list` should show OAuth in the Auth column.
-
-    In the ChatGPT app, quit and reopen it, then pick **Codex** in the sidebar. **Plugins** lists Chromatic under **Personal**. Sign in with a ChatGPT account, not an API key, or **Plugins** stays locked.
 
   </TabItem>
   <TabItem label="Cursor">
@@ -130,7 +134,7 @@ It finds quarantined and unstable stories, fixes what makes them render differen
 ## Next steps
 
 - [**Run Chromatic with cloud agents:**](/docs/cloud-agents) Let the agents in your software factory check the UI on every pull request they open.
-- [**Connect another agent by hand:**](/docs/mcp#add-the-mcp-server-by-hand) Add the Chromatic MCP server to Claude Desktop, claude.ai, the ChatGPT app, or any agent that logs in with CIMD.
+- [**Connect another agent by hand:**](/docs/mcp#add-the-mcp-server-by-hand) Add the Chromatic MCP server to Claude Desktop, claude.ai, or any agent that logs in with CIMD.
 - [**Build your own workflows with the API:**](/docs/api) Query builds, tests, and accessibility results from your own scripts, bots, and dashboards.
 - [**Use the Chromatic API**](/docs/api) directly to build custom agent workflows and pull data into internal dashboards.
 
