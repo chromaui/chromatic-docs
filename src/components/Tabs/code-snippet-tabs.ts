@@ -86,11 +86,27 @@ export class CodeSnippetTabs extends HTMLElement {
     // Restore active tab to the default tab order.
     newTab.removeAttribute('tabindex');
     newTab.setAttribute('aria-selected', 'true');
-    if (focus) newTab.focus();
+    if (focus) newTab.focus({ preventScroll: true });
+    this.scrollTabIntoView(newTab);
 
     // Remember the user's choice so other tab groups can default to it.
     if (this.storageKey && newTab.textContent) {
       writeStoredTab(this.storageKey, newTab.textContent.trim());
+    }
+  }
+
+  // On narrow screens the tab list scrolls sideways. Bring the selected tab
+  // fully into view without scrolling the page vertically.
+  scrollTabIntoView(tab: HTMLElement) {
+    const wrapper = tab.closest<HTMLElement>('.tablist-wrapper');
+    if (!wrapper || wrapper.scrollWidth <= wrapper.clientWidth) return;
+    // The wrapper is positioned, so offsetLeft is measured from its edge.
+    const tabLeft = tab.offsetLeft;
+    const tabRight = tabLeft + tab.offsetWidth;
+    if (tabLeft < wrapper.scrollLeft) {
+      wrapper.scrollLeft = tabLeft;
+    } else if (tabRight > wrapper.scrollLeft + wrapper.clientWidth) {
+      wrapper.scrollLeft = tabRight - wrapper.clientWidth;
     }
   }
 }
