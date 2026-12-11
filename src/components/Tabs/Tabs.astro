@@ -54,11 +54,16 @@ const { html, panels } = processPanels(panelHtml);
   }
 
   .tablist-wrapper {
+    position: relative;
     overflow-x: auto;
+    scrollbar-width: thin;
   }
 
   [role='tablist'] {
     display: flex;
+    /* Keep the underline under every tab when the list scrolls sideways. */
+    width: max-content;
+    min-width: 100%;
     list-style: none;
     box-shadow: var(--blackTr10) 0 -1px 0px 0px inset;
     padding: 0;
@@ -67,6 +72,8 @@ const { html, panels } = processPanels(panelHtml);
 
   .tab {
     margin: 0;
+    /* Keep labels on one line; the wrapper scrolls instead of the tabs squashing. */
+    flex-shrink: 0;
   }
   .tab > [role='tab'] {
     display: flex;
@@ -76,6 +83,7 @@ const { html, panels } = processPanels(panelHtml);
     text-decoration: none;
     color: var(--slate500);
     font-weight: 700;
+    white-space: nowrap;
   }
   .tab [role='tab'][aria-selected='true'] {
     color: var(--blue500);
