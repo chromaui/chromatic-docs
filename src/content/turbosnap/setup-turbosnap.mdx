@@ -86,42 +86,49 @@ You may need additional config in the following situations:
 
 Jump to the [recipes](#recipes) section for more information.
 
-### Update your configuration using TurboSnap Helper
+### Check your configuration with `chromatic doctor`
 
-Having TurboSnap properly configured is essential for optimizing build performance. If you're working in a monorepo, or even just a large project with a complex setup, setting up TurboSnap efficiently can feel overwhelming. That's where the TurboSnap helper comes in! We've introduced the `@chromatic-com/turbosnap-helper` CLI utility to simplify managing your configuration.
-
-The TurboSnap Helper utility is designed to assist with properly configuring TurboSnap for Chromatic. It's especially helpful in monorepos, where managing directories, static assets, and build optimizations across multiple projects can get tricky.
-
-Run the utility from the root of your repo using:
-
-```shell
-npx @chromatic-com/turbosnap-helper
-```
+`chromatic doctor` checks your Chromatic setup without starting a build. It loads your options the same way a build does, then reports whether each one matches what's on disk and in Git.
 
 <div class="aside">
 
-❓ **Why run the utility from the repo root rather than the project root?**
-TurboSnap Helper supports monorepos. Starting from the root, it can scan all your projects, so you're not accidentally missing assets or settings that could trigger full rebuilds. If you run the utility from your project root, not a problem. The utility will still work just fine.
+⚠️ **Requires Chromatic CLI 18.16.0 or later.** Older versions don't have `doctor`; they treat `chromatic doctor` as a regular Chromatic build and start one if a project token is set. Check your version with `npx chromatic --version` first.
 
 </div>
 
-#### Helper modes to give you a deeper analysis
+Run it from the project you run Chromatic in:
 
-The utility can run in three modes:
+```shell
+npx chromatic doctor
+```
 
-- `init` (default) - walks you through creating or updating your TurboSnap config
-- `analyze` - reviews your story and component files for dynamic imports
-- `preview` - analyzes your preview file for shared dependencies that could cause full rebuilds
+If you set up Chromatic with [`npx chromatic init`](/docs/cli#chromatic-init), the setup ends by running these same checks and offering the same fixes.
 
-Running `init` mode not only prints configuration options in the CLI but also **automatically adds the correct config options** to your Chromatic config file. We've enhanced the utility to take it beyond directory config help and introduced static asset detection, allowing you to easily add static assets to your `externals` config to ensure you don't miss changes. Don't have an existing Chromatic config file? No worries—the utility will create one for you!
+The report has three sections (Project, Configuration, and Git and token) and ends with a summary line. For TurboSnap, it checks that:
 
-To help further optimize your builds, the utility has an `analyze` mode that scans both story and components files to detect and surface dynamic imports. TurboSnap traces dynamic imports like static ones. However, an import whose path is built from a variable pulls every matching file into your dependency graph, and a lazy-loaded import in your preview file still triggers full rebuilds. `analyze` mode helps you find them early.
+- TurboSnap (`onlyChanged`) is on, including for the branch you're on
+- `storybookConfigDir` and `storybookBaseDir` point to folders that exist. When `storybookConfigDir` is written relative to your repository root but Chromatic runs from a subdirectory, doctor offers the corrected path
+- each `externals` and `untraced` glob matches at least one file from your repository root. When one doesn't, doctor suggests a glob that does
+- your clone has full Git history, not a shallow one
 
-And last is the `preview` mode, which displays an analysis of your Storybook preview file. Use the analysis to help keep your preview file clean and efficient, as a messy preview file can turn small changes into **full rebuilds**. The analysis provides:
+If you build Storybook with `--stats-json`, doctor also reads the stats file. It shows which files your Storybook preview reaches, since a change to any of them recaptures every story. It also lists stylesheets, images, and fonts that TurboSnap can't see, so you can add them to `externals`. Doctor never builds Storybook itself; without a stats file, it tells you how to make one.
 
-- Warnings if your import count is too high (the higher the imports, the more likely you'll see frequent rebuilds)
-- Lists shared wrappers/themes that could trigger global rebuilds
-- Prints any dynamic imports inside your preview file
+#### Apply fixes
+
+Fixable items in the report are marked with an ID. To apply fixes:
+
+- `--fix` shows each fix as a diff and asks before applying it. Without a terminal, such as in CI, it lists the fixes and the files they'd change, and applies none
+- `--fix --yes` applies every fix without asking, except fixes that need an answer from you. For each one it skips, it prints the `--apply` command that answers it
+- `--apply <id>` applies the fix with that ID and answers yes to its question, for example `--apply onlyChanged.enable`. You can repeat it
+
+When `onlyChanged` isn't set, doctor offers to turn TurboSnap on. Unless your Storybook build script already passes `--stats-json`, it first asks whether the Storybook your CI uploads includes `preview-stats.json`, because TurboSnap fails the build without it. It doesn't offer the fix when you upload a prebuilt Storybook with `--storybook-build-dir`, and it leaves `"onlyChanged": false` alone.
+
+<div class="aside">
+
+❓ **Running doctor in a monorepo or in CI?**
+From a monorepo root, doctor looks for packages with Chromatic set up: a `chromatic.config.json` (or `.jsonc`, `.json5`) or a script that runs `chromatic`. If it finds one, it checks that package. If it finds several, it asks which one to check; without a terminal, such as in CI, it lists them and stops, so pass `--project <dir>`. If the root has its own Chromatic config file or `.storybook` folder, doctor checks the root instead.
+
+</div>
 
 ### Verify that TurboSnap is working
 

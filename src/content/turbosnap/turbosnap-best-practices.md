@@ -61,8 +61,8 @@ If your directories are not properly configured, changes to unrelated files—li
 
 <div class="aside">
 
-✨ Use the TurboSnap Helper to set your config!
-Run `npx @chromatic-com/turbosnap-helper` from the root of your repo to have the helper provide you with the accurate directories and even automatically update your config file—no more guesswork!
+✨ **Check your config with `chromatic doctor`**
+Run `npx chromatic@latest doctor` from your project to check that your directory options point to folders that exist, and to apply fixes with `--fix`. It requires Chromatic CLI 18.16.0 or later. Older versions don't have `doctor` and run a regular Chromatic build instead. [Learn what doctor checks](/docs/turbosnap/setup#check-your-configuration-with-chromatic-doctor).
 
 </div>
 
