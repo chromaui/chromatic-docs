@@ -42,14 +42,14 @@ If the error persists, [trim the stats file](/docs/turbosnap/dependency-tracing)
 Run Chromatic with `--debug` and `--trace-changed=expanded` to inspect the files it found:
 
 ```bash
-npx chromatic --only-changed --debug --trace-changed=expanded
+npx chromatic --debug --trace-changed=expanded
 ```
 
 Compare the CLI's `Found ... changed files` list with the affected story files reported later in the output. A changed file outside your Storybook dependency graph needs an [`externals` pattern](/docs/turbosnap/setup#specify-external-files-to-trigger-a-full-re-test-when-they-change) if it can affect rendering.
 
 If TurboSnap traces a changed story file but Chromatic doesn't capture its stories, compare the file's module ID in the [trimmed stats file](/docs/turbosnap/dependency-tracing) with its `importPath` in your built Storybook's `index.json` (`stories.json` in older Storybook versions). A path mismatch can prevent Chromatic from matching the affected file to its stories, even when dependency tracing finds it.
 
-Check whether a custom webpack `context` or an incorrect `storybookBaseDir` causes the paths to resolve differently, then rebuild Storybook after correcting the configuration. If the paths still don't match, run a full build without `--only-changed` and [contact support](mailto:support@chromatic.com) with the mismatched paths and debug output.
+Check whether a custom webpack `context` or an incorrect `storybookBaseDir` causes the paths to resolve differently, then rebuild Storybook after correcting the configuration. If the paths still don't match, run a full build with `--no-only-changed` and [contact support](mailto:support@chromatic.com) with the mismatched paths and debug output.
 
 ## Why are changes not being detected correctly?
 
@@ -120,9 +120,9 @@ The usage report shows whether TurboSnap actually ran, and if it didn’t, why.
 | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | One of the [reasons below](#what-do-the-turbosnap-bail-reasons-in-my-usage-report-mean) | TurboSnap ran, but couldn't confirm anything was unchanged, so every test in the build was captured. |
 | `unavailable`                                                                           | TurboSnap isn't available for your account yet. It becomes available after 10 completed CI builds.   |
-| Empty                                                                                   | Either TurboSnap ran and copied what it could, or it wasn't enabled for that build.                  |
+| Empty                                                                                   | Either TurboSnap ran and copied what it could, or it was off for that build.                         |
 
-An empty column doesn't distinguish those last two. To tell them apart, open the build in Chromatic and check the TurboSnap status in the test summary. Its tooltip says whether TurboSnap was applied, bailed, or was disabled for that build.
+An empty column doesn't distinguish those last two. To tell them apart, open the build in Chromatic and check the TurboSnap status in the test summary. Its tooltip says whether TurboSnap was applied, bailed, or was off for that build.
 
 ## What do the TurboSnap bail reasons in my usage report mean?
 
@@ -219,6 +219,6 @@ Most reruns are intentional, but if you weren't expecting the ones you're seeing
 
 TurboSnap didn't run because it isn't available for your account yet.
 
-TurboSnap becomes available once a project has run at least 10 completed builds from CI, and it remains available for the entire account thereafter. Until that happens, builds that request TurboSnap record this reason and capture every test.
+TurboSnap becomes available once a project has run at least 10 completed builds from CI, and it remains available for the entire account thereafter. Until that happens, builds that turn TurboSnap on with `--only-changed` record this reason and capture every test. Builds where TurboSnap is only on by default capture every test without recording a reason, so their column is empty.
 
 This isn't a configuration problem, so there's nothing to change in your Chromatic script. Keep running builds in CI. If the project has 10 completed CI builds and TurboSnap still isn't available, check that UI Tests is enabled.
