@@ -136,7 +136,7 @@ jobs:
           mv build/ios/storybook.app storybook-static/
           mv build/android/storybook.apk storybook-static/
       - name: Publish to Chromatic
-        run: npx --yes chromatic -d storybook-static --exit-zero-on-changes --exit-zero-on-errors
+        run: npx --yes chromatic -d storybook-static --exit-zero-on-changes
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
 ```
