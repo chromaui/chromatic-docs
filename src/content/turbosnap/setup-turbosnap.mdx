@@ -45,12 +45,13 @@ TurboSnap is on by default for Storybook builds, with these exceptions:
 
 - [Vitest](/docs/vitest/turbosnap), [Playwright](/docs/playwright), and [Cypress](/docs/cypress) builds
 - Builds that pick their stories with `--only-story-files` or `--only-story-names`
-- Builds that use a custom `--build-command`
 - [React Native](/docs/react-native) projects
 
-To use TurboSnap with Vitest or a custom `--build-command`, turn it on with `--only-changed`. TurboSnap can't trace Playwright or Cypress tests.
+To use TurboSnap with Vitest, turn it on with `--only-changed`. TurboSnap can't trace Playwright or Cypress tests.
 
 When TurboSnap is on by default but can't run on a build, Chromatic captures every test instead of failing the build. For example, a [prebuilt Storybook](#turbosnap-with-prebuilt-storybook-using-webpack) without a `preview-stats.json` file prints a warning and runs a full build. If you turn TurboSnap on yourself with `--only-changed`, the same problem fails the build instead.
+
+If you build Storybook with a custom `--build-command`, the command must pass `--stats-json` through to Storybook so TurboSnap can trace your changes. For an npm script, end the command with `--`, for example `--build-command "npm run build-storybook --"`. Run `chromatic doctor` to check for this.
 
 ## Turn TurboSnap off
 
