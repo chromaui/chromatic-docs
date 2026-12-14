@@ -26,13 +26,13 @@ Let's walk through the steps to identify the specific file change and its link t
 First, confirm which files TurboSnap has detected as changed. Add Chromatic's `--debug` (or `debug: true` in GitHub Actions) option to ensure the CLI prints the files identified as changed.
 
 ```bash
-npx chromatic --project-token=<token> --only-changed --debug
+npx chromatic --project-token=<token> --debug
 ```
 
 If you need to reproduce the list locally, you can run Chromatic on the same commit as CI using `--dry-run`:
 
 ```bash
-npx chromatic --project-token=<token> --only-changed --debug --dry-run
+npx chromatic --project-token=<token> --debug --dry-run
 ```
 
 In Chromatic's CLI output, all changes will be printed out:

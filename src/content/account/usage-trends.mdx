@@ -110,7 +110,7 @@ The TurboSnap Effectiveness Breakdown chart visualizes the ratio of snapshots bi
 
 | Pattern                                             | What it suggests                                              | What to check                                                             |
 | --------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Captured: No TurboSnap increased                    | More snapshots came from builds that were not using TurboSnap | Confirm TurboSnap is enabled for the affected projects and builds         |
+| Captured: No TurboSnap increased                    | More snapshots came from builds that were not using TurboSnap | Confirm nothing turns TurboSnap off for the affected projects and builds  |
 | Labels beginning with Captured: Bail increased      | TurboSnap could not determine a safe set of affected tests    | Find the dominant bail reason and the builds behind it                    |
 | Labels beginning with Captured: TurboSnap increased | File changes may have legitimately affected more tests        | Check which files changed and whether they should affect many tests       |
 | Copied: TurboSnap or Bypassed: TurboSnap increased  | A larger share of snapshots was billed at a lower cost        | Use these segments as a reference point when comparing captured snapshots |

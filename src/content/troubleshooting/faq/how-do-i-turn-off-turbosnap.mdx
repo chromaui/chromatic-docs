@@ -6,6 +6,14 @@ section: turboSnap
 
 # How do I turn off TurboSnap?
 
-TurboSnap is an opt-in feature. You can't configure it through the Chromatic web app. Instead, it is controlled via the CLI and CI configuration.
+TurboSnap is on by default for Storybook builds in Chromatic CLI 19.0.0 and later. You can't turn it off in the Chromatic web app. Instead, it is controlled via the CLI and CI configuration.
 
-To turn off TurboSnap, you need to remove the `--only-changed` flag from your CLI command or the `onlyChanged` property from your CI workflow and/or `chromatic.config.json` file.
+To turn off TurboSnap, do one of the following:
+
+- Pass `--no-only-changed` to the CLI.
+- Set `onlyChanged: false` in your GitHub Action workflow.
+- Set `"onlyChanged": false` in your `chromatic.config.json` file.
+
+To turn TurboSnap off for some branches only, pass a negating glob such as `--only-changed "!(main)"`. See [Turn TurboSnap on or off for specific branches](/docs/turbosnap/setup#turn-turbosnap-on-or-off-for-specific-branches).
+
+On Chromatic CLI versions before 19.0.0, TurboSnap is off unless you turn it on. To turn it off there, remove the `--only-changed` flag from your CLI command or the `onlyChanged` property from your CI workflow and `chromatic.config.json` file.

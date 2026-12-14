@@ -68,7 +68,6 @@ A working GitHub Actions step looks like this:
   with:
     projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
     workingDir: client
-    onlyChanged: true
     # 👇 relative to workingDir, so no ./client prefix
     storybookBuildDir: storybook-static
     externals: |

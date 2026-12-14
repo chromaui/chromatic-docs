@@ -11,42 +11,18 @@ Most everyone agrees it's important to test your UI, but it's even more importan
 
 Whether you're working in a single-project repository or a more complex setup (such as a monorepo), following best practices ensures TurboSnap works efficiently and surfaces _meaningful_ visual regressions. Here are some essential tips to keep your TurboSnap running fast, reliably, and accurately.
 
-## Confirm TurboSnap is enabled
+## Confirm TurboSnap is on
 
-Once you've met the [prerequisites](/docs/turbosnap/setup#prerequisites) and started using TurboSnap, it should appear as enabled on the "Manage" page of your project. TurboSnap is enabled through the `onlyChanged` option. You can make sure it's enabled for your builds by verifying it's listed within your Chromatic script:
+TurboSnap is on by default for Storybook builds in Chromatic CLI 19.0.0 and later, once you've met the [prerequisites](/docs/turbosnap/setup#prerequisites). When it's on, it appears as enabled on the "Manage" page of your project, and each build shows a [TurboSnap indicator](/docs/turbosnap/setup#verify-that-turbosnap-is-working).
 
-```json title="package.json"
-{
-  "scripts": {
-    "chromatic": "chromatic --only-changed"
-  }
-}
-```
+If TurboSnap isn't running, check that nothing turns it off:
 
-If you have a Chromatic configuration file (ex. `chromatic.config.json`), check the file to make sure `onlyChanged` is set to `true`:
+- Your Chromatic script doesn't pass `--no-only-changed`.
+- Your `chromatic.config.json` file and CI workflow don't set `onlyChanged` to `false`.
+- If you pass a branch glob to `onlyChanged` (such as `"!(main)"`), the current branch matches it.
+- You're not using one of the setups where [TurboSnap is off by default](/docs/turbosnap/setup#when-turbosnap-is-off-by-default).
 
-```json title="chromatic.config.json"
-{
-  "$schema": "https://www.chromatic.com/config-file.schema.json",
-  "projectId": "Project:...",
-  "onlyChanged": true
-}
-```
-
-Alternatively, it may be in your CI workflow directly:
-
-```yaml title=".github/workflows/chromatic.yml"
-jobs:
-  chromatic:
-    steps:
-      # ... other steps
-
-      - name: Run Chromatic
-        uses: chromaui/action@latest
-        with:
-          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-          onlyChanged: true # 👈 Required option to enable TurboSnap
-```
+On Chromatic CLI versions before 19.0.0, TurboSnap only runs when you set `onlyChanged` to `true` (or pass `--only-changed`).
 
 ## Use accurate directory configuration
 
@@ -101,7 +77,6 @@ If you find yourself needing more fine-tuned control over your git environment v
   uses: chromaui/action@latest
   with:
     projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN}}
-    onlyChanged: true
   env:
     # 👇 Set to the PR branch if it's a PR; otherwise, falls back to the pushed branch name
     CHROMATIC_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -238,7 +213,7 @@ With TurboSnap configured appropriately, you should expect around 80-90% of your
 
 ## Conclusion
 
-TurboSnap can significantly reduce build times and snapshot volumes, but small configuration choices can greatly impact its performance. It's an advanced feature that requires proper setup and configuration.
+TurboSnap can significantly reduce build times and snapshot volumes, but small configuration choices can greatly impact its performance. It works out of the box, and the right configuration for your project gets the most out of it.
 
 The best practices outlined above will help you achieve consistent, fast builds with minimal overhead, without sacrificing test coverage.
 

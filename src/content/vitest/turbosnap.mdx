@@ -9,6 +9,8 @@ sidebar: { order: 3 }
 
 TurboSnap can reduce the amount of snapshots that need to be visually compared. Using Vite's module graph, it can track down changed files and dependencies to determine which snapshots need to be re-run. You can read more about TurboSnap in the [TurboSnap documentation](/docs/turbosnap).
 
+TurboSnap is on by default for Storybook builds, but it stays off for Vitest until you turn it on, because it needs the changes below.
+
 To enable TurboSnap in Vitest, you'll need to set the Chromatic plugin's `turboSnap` option to `true` in the Vitest configuration file.
 
 ```ts title="vitest.config.ts"

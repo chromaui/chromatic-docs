@@ -46,15 +46,15 @@ visual snapshots = Tests x Builds x Browsers x Modes
 accessibility snapshots = Tests x Builds x Modes
 ```
 
-### Without TurboSnap enabled
+### Without TurboSnap
 
-Chromatic captures a new snapshot for every test in every build resulting in higher usage. The total billed snapshots are calculated as follows:
+When [TurboSnap](/docs/turbosnap) is off, Chromatic captures a new snapshot for every test in every build, resulting in higher usage. The total billed snapshots are calculated as follows:
 
 ```
 billed snapshots = visual snapshots + accessibility snapshots
 ```
 
-### With TurboSnap enabled
+### With TurboSnap
 
 Chromatic captures new snapshots only for tests whose dependencies have code changes since the last build. For the remaining tests, it copies over snapshots from existing baselines. We refer to these as "turbosnaps", which cost 0.2 billed snapshots each.
 
