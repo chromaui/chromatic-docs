@@ -665,7 +665,7 @@ Requires the `build:write` scope and Developer access or higher to the project.
 
 <div class="aside">
 
-ℹ️ This mutation is [experimental](#experimental-fields). It can change or be removed without notice.
+This mutation is [experimental](#experimental-fields). It can change or be removed without notice.
 
 </div>
 

@@ -99,7 +99,7 @@ To leave them out, run the build for commit `D` with the `--ignore-last-build-on
 <details>
 <summary>How do baselines get preserved during squash and rebase-merging?</summary>
 
-Chromatic can detect squash and rebase merges and preserve your baselines between branches, even when squashing or rebasing wipes the git history. What it needs to do that depends on your Git provider:
+Chromatic can detect squash and rebase merges and preserve your baselines between branches, even when squashing or rebasing wipes the Git history. What it needs to do that depends on your Git provider:
 
 - **GitHub:** you must install the [Chromatic GitHub App](/docs/access#github-app). Without it, Chromatic can't detect these merges.
 - **Bitbucket:** works out of the box.

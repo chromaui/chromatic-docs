@@ -138,7 +138,7 @@ The GitHub App requests read access to metadata and organization members, and re
 
 To install the app:
 
-1. A GitHub App can be installed from a linked account's `settings` page, or from a linked project's `manage - configure` page. You can also go straight to the [Chromatic GitHub App installation page](https://github.com/apps/chromatic-com/installations/new).
+1. Go to your linked account's **Settings** page or your linked project's **Manage » Configure** page. You can also go straight to the [Chromatic GitHub App installation page](https://github.com/apps/chromatic-com/installations/new).
 2. Select the GitHub organization, then choose all repositories or only the ones linked to Chromatic projects.
 3. If you can't install apps for the organization, submit the installation request. A GitHub organization owner must approve it.
 
