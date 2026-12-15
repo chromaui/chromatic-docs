@@ -655,6 +655,80 @@ A `TestUnquarantineFailure` returns the same errors as `testQuarantine`, except 
 
 ---
 
+### mergedPullRequestCreate
+
+Records that a pull request merged into a base branch. When a Chromatic build runs on the merge commit, the record is used to find the merged branch and carry over its accepted baselines, the same way it does for [squash and rebase merges](/docs/branching-and-baselines#how-do-baselines-get-preserved-during-squash-and-rebase-merging) it detects through a Git provider.
+
+Use it when Chromatic can't learn about the merge on its own, such as on an [unlinked project](/docs/access#unlinked-projects) or a GitHub project without the [Chromatic GitHub App](/docs/access#github-app).
+
+Requires the `build:write` scope and Developer access or higher to the project.
+
+<div class="aside">
+
+ℹ️ This mutation is [experimental](#experimental-fields). It can change or be removed without notice.
+
+</div>
+
+**Input fields:**
+
+| Field            | Type     | Description                                                                                                       |
+| ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `projectId`      | ID!      | The project the pull request belongs to                                                                           |
+| `number`         | Int!     | The pull request's number at your Git provider. A number can be recorded once per project                         |
+| `mergeCommitSha` | String!  | The full SHA of the commit the merge created on the base branch. Abbreviated SHAs are rejected                    |
+| `headRefName`    | String!  | The name of the branch that was merged                                                                            |
+| `baseRefName`    | String!  | The name of the branch the pull request merged into                                                               |
+| `headOwnerName`  | String   | The owner of the fork the pull request came from. Omit it for a pull request from a branch of the same repository |
+| `mergedAt`       | DateTime | When the pull request merged. Can't be in the future. Defaults to the time you record the merge                   |
+
+The response is a union: `MergedPullRequestCreateSuccess` or `MergedPullRequestCreateFailure`. Select both with inline fragments.
+
+```bash
+curl -s -X POST https://www.chromatic.com/api \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <your_access_token>" \
+  -d '{
+    "query": "mutation($input: MergedPullRequestCreateInput!) { mergedPullRequestCreate(input: $input) { ... on MergedPullRequestCreateSuccess { mergedPullRequest { id number mergeCommitSha headRefName baseRefName mergedAt } } ... on MergedPullRequestCreateFailure { errors { ... on MergedPullRequestAlreadyExistsError { message } ... on UnknownMutationError { message } } } } }",
+    "variables": {
+      "input": {
+        "projectId": "<project_id>",
+        "number": 123,
+        "mergeCommitSha": "<full_merge_commit_sha>",
+        "headRefName": "feature/new-button",
+        "baseRefName": "main"
+      }
+    }
+  }'
+```
+
+```json
+{
+  "data": {
+    "mergedPullRequestCreate": {
+      "mergedPullRequest": {
+        "id": "MergedPullRequest:6891294cbf7b127209b4c6fe",
+        "number": 123,
+        "mergeCommitSha": "3f2c1e9a7b6d5c4e3f2a1b0c9d8e7f6a5b4c3d2e",
+        "headRefName": "feature/new-button",
+        "baseRefName": "main",
+        "mergedAt": "2026-12-15T10:24:00.000Z"
+      }
+    }
+  }
+}
+```
+
+Record the merge as soon as the pull request merges, and before the build of the merge commit starts. Chromatic looks up the record when that build begins, so a merge recorded afterward doesn't change the build's baselines.
+
+Chromatic takes baselines from builds of the head branch whose commits were made before `mergedAt`. If you can't record the merge right away, pass the real merge time so later commits to a reused branch name aren't included.
+
+If recording fails, the response is a `MergedPullRequestCreateFailure` with a non-empty `errors` list:
+
+- `MergedPullRequestAlreadyExistsError`: the pull request number is already recorded as merged for the project. A recorded merge can't be changed.
+- `UnknownMutationError`: any other error. Read `message` for details.
+
+---
+
 ## Limits and rate limits
 
 Chromatic may change these limits as it monitors usage, so read the [rate limit headers](#rate-limit-headers) on each response instead of hard-coding the numbers below.
@@ -808,16 +882,16 @@ A rejected request still uses up your other limits. In the example above, the qu
 
 Scopes follow a `subject:action` pattern. Requesting a scope grants access to the endpoints listed below, nothing more.
 
-| Scope            | What it unlocks                                                                                                                                |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `user:read`      | `viewer` query: name, username, avatar, project count                                                                                          |
-| `account:read`   | `account` query: account name, avatar, projects list, usage, billing periods with included snapshots and overage, subscription plan and status |
-| `account:write`  | Creating service clients (`oAuthClientCreate`)                                                                                                 |
-| `project:read`   | `project` query: project metadata, branch names, last build                                                                                    |
-| `project:write`  | Write operations on projects, currently creating a project (`projectCreate`)                                                                   |
-| `build:read`     | `build` query and anything associated with a build, including test results and accessibility results                                           |
-| `build:write`    | Write operations on builds, currently reviewing tests (`reviewTest`) and quarantining or unquarantining them                                   |
-| `storybook:read` | `storybook` query: published Storybook URL and build link                                                                                      |
+| Scope            | What it unlocks                                                                                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user:read`      | `viewer` query: name, username, avatar, project count                                                                                                                     |
+| `account:read`   | `account` query: account name, avatar, projects list, usage, billing periods with included snapshots and overage, subscription plan and status                            |
+| `account:write`  | Creating service clients (`oAuthClientCreate`)                                                                                                                            |
+| `project:read`   | `project` query: project metadata, branch names, last build                                                                                                               |
+| `project:write`  | Write operations on projects, currently creating a project (`projectCreate`)                                                                                              |
+| `build:read`     | `build` query and anything associated with a build, including test results and accessibility results                                                                      |
+| `build:write`    | Write operations on builds, currently reviewing tests (`reviewTest`), quarantining or unquarantining them, and recording merged pull requests (`mergedPullRequestCreate`) |
+| `storybook:read` | `storybook` query: published Storybook URL and build link                                                                                                                 |
 
 ---
 

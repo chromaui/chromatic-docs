@@ -103,7 +103,12 @@ Chromatic can detect squash and rebase merges and preserve your baselines betwee
 
 - **GitHub:** you must install the [Chromatic GitHub App](/docs/access#github-app). Without it, Chromatic can't detect these merges.
 - **Bitbucket:** works out of the box.
-- **GitLab or an unlinked project:** follow our process for [auto-accepting changes on main](/docs/branching-and-baselines#how-do-i-auto-accept-changes-on-main).
+- **GitLab or an unlinked project:** Chromatic can't detect these merges on its own.
+
+If Chromatic can't detect your merges, you have two options:
+
+- **Tell Chromatic about each merged pull request.** Call the [`mergedPullRequestCreate`](/docs/api#mergedpullrequestcreate) mutation in the Chromatic API as soon as the pull request merges, before the build of the merge commit runs. Chromatic then carries over the baselines accepted on the merged branch.
+- **Auto-accept changes on main.** Follow our process for [auto-accepting changes on main](/docs/branching-and-baselines#how-do-i-auto-accept-changes-on-main). This accepts every change in builds on `main`, whether or not it was reviewed on a branch.
 
 If you use the “squash” or “rebase” merge feature on Pull Requests, then a commit is created on your base branch that is not a descendant of the commits for the PR. See the diagram below.
 
