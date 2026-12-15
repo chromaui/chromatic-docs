@@ -125,6 +125,30 @@ Git-linked organization accounts can add only linked projects. To move a linked 
 - <a id="why-am-i-getting-could-not-retrieve-repository-id-error-when-trying-to-link-a-repository" href="/docs/faq/org-not-appearing#request-oauth-app-approval">Check GitHub organization approval for a repository ID error</a>
 - <a id="how-do-i-migrate-from-one-git-provider-to-another-eg-gitlab--github" href="/docs/faq/link-a-repository#move-projects-to-another-git-provider">Move projects to another Git provider</a>
 
+### GitHub App
+
+Linking a project to a GitHub repository connects it through the Chromatic OAuth App. The Chromatic GitHub App (`chromatic-com`) is a separate install that gives Chromatic deeper pull request integration. With it installed on the repository, Chromatic can:
+
+- **Start a UI Review when a pull request opens.** Chromatic creates the [UI Review](/docs/review) for you and keeps it linked to the pull request. Without the app, you create each review yourself with [manual UI Review](/docs/manual-ui-review).
+- **Preserve baselines through squash and rebase merges.** Chromatic detects the merge and [carries the accepted baselines over](/docs/branching-and-baselines#how-do-baselines-get-preserved-during-squash-and-rebase-merging) to the base branch, so you don't re-review the same changes.
+- **Post pull request comments.** [PR comments](/docs/pr-comments) summarize UI Tests, UI Review, and your published Storybook on the pull request.
+- **Post pull request checks.** [Pull request checks](/docs/ci#pull-request-checks) work without the app, using a user's OAuth token. With the app, Chromatic uses the app's token instead, so checks don't depend on one person's GitHub access.
+
+The GitHub App requests read access to metadata and organization members, and read and write access to checks and pull requests. It does not request access to repository contents. [See all OAuth and GitHub App permissions »](/docs/faq/link-a-repository#oauth-and-github-app-permissions)
+
+To install the app:
+
+1. A GitHub App can be installed from a linked account's `settings` page, or from a linked project's `manage - configure` page. You can also go straight to the [Chromatic GitHub App installation page](https://github.com/apps/chromatic-com/installations/new).
+2. Select the GitHub organization, then choose all repositories or only the ones linked to Chromatic projects.
+3. If you can't install apps for the organization, submit the installation request. A GitHub organization owner must approve it.
+
+[Request GitHub App approval from an organization owner »](/docs/faq/org-not-appearing#request-github-app-approval)
+
+The GitHub App is available on github.com only. It does not support [GitHub Enterprise Server or GitHub Enterprise Cloud with data residency](/docs/faq/link-a-repository#link-github-enterprise-server-data-residency-or-self-managed-gitlab).
+
+- [Limit the repositories the GitHub App can access](/docs/faq/limit-repository-access)
+- [Learn what the OAuth App and the GitHub App each control](/docs/faq/org-not-appearing#oauth-app-and-github-app)
+
 ### Unlinked projects
 
 An unlinked project uses Git but has no repository connection in Chromatic. Use one when your repository is self-hosted or uses a provider that Chromatic does not support directly.
