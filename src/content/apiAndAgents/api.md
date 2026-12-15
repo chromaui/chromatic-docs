@@ -812,7 +812,7 @@ Scopes follow a `subject:action` pattern. Requesting a scope grants access to th
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `user:read`      | `viewer` query: name, username, avatar, project count                                                                                          |
 | `account:read`   | `account` query: account name, avatar, projects list, usage, billing periods with included snapshots and overage, subscription plan and status |
-| `account:write`  | Creating service clients (`oAuthClientCreate`). `account.subscription` only needs `account:read`                                               |
+| `account:write`  | Creating service clients (`oAuthClientCreate`)                                                                                                 |
 | `project:read`   | `project` query: project metadata, branch names, last build                                                                                    |
 | `project:write`  | Write operations on projects, currently creating a project (`projectCreate`)                                                                   |
 | `build:read`     | `build` query and anything associated with a build, including test results and accessibility results                                           |
