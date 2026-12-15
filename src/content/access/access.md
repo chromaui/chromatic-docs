@@ -132,7 +132,7 @@ Linking a project to a GitHub repository connects it through the Chromatic OAuth
 - **Start a UI Review when a pull request opens.** Chromatic creates the [UI Review](/docs/review) for you and keeps it linked to the pull request. Without the app, you create each review yourself with [manual UI Review](/docs/manual-ui-review).
 - **Preserve baselines through squash and rebase merges.** Chromatic detects the merge and [carries the accepted baselines over](/docs/branching-and-baselines#how-do-baselines-get-preserved-during-squash-and-rebase-merging) to the base branch, so you don't re-review the same changes.
 - **Post pull request comments.** [PR comments](/docs/pr-comments) summarize UI Tests, UI Review, and your published Storybook on the pull request.
-- **Post pull request checks.** [Pull request checks](/docs/ci#pull-request-checks) work without the app, using a user's OAuth token. With the app, Chromatic uses the app's token instead, so checks don't depend on one person's GitHub access.
+- **Post pull request checks.** [Pull request checks](/docs/ci#pull-request-checks) work without the app, using a user's OAuth token. With the app, checks don't depend on one person's GitHub access.
 
 The GitHub App requests read access to metadata and organization members, and read and write access to checks and pull requests. It does not request access to repository contents. [See all OAuth and GitHub App permissions »](/docs/faq/link-a-repository#oauth-and-github-app-permissions)
 
