@@ -200,7 +200,7 @@ If your integration reports review status separately, use [`--exit-zero-on-chang
 
 The diagnostics file contains the CLI's runtime context. Fields vary by CLI version, options, and how far the run progressed. Unset properties are omitted when the CLI writes JSON, which is why `skip` can be absent.
 
-The [configuration schema](https://www.chromatic.com/config-file.schema.json) applies to `chromatic.config.json`, not diagnostics. The fields below cover this CI workflow; they aren't an exhaustive, versioned diagnostics schema. Ignore unfamiliar fields and handle missing values explicitly.
+The [configuration schema](https://www.chromatic.com/config-file.schema.json) applies to `chromatic.config.json`, not diagnostics. The fields below cover this CI workflow. They aren't an exhaustive or versioned diagnostics schema, so ignore unfamiliar fields and handle missing values explicitly.
 
 | Field                                          | How to use it                                                                                                                                                                                    |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -229,7 +229,7 @@ The `ancestorBuild` field requires a CLI version containing [the ancestor diagno
 
 </div>
 
-For example, a commit changes a Button's appearance and its build needs review. A later commit changes an unrelated server file, so TurboSnap bypasses capture. A CLI version containing the fix can produce this excerpt. The URL is a placeholder.
+For example, a commit changes a Button's appearance and its build needs review. A later commit changes an unrelated server file, so TurboSnap bypasses capture. With a CLI version that includes the fix, the diagnostics file contains:
 
 ```json title="chromatic-diagnostics.json"
 {
@@ -271,7 +271,7 @@ Only `PASSED` and `ACCEPTED` make this UI Tests check successful. Apply any sepa
 
 ### Update your check after review
 
-Diagnostics records the result when the CLI runs. The file doesn't change when someone later accepts or denies visual changes.
+The diagnostics file records the result when the CLI runs. It doesn't change when someone later accepts or denies visual changes.
 
 Use [build-status webhooks](/docs/custom-webhooks#build-updates) to update your check after review. Store which build each check uses, including the ancestor for a bypassed commit. Match updates to the project, build, and commit so an older result can't clear a newer check.
 
