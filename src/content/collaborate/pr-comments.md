@@ -26,7 +26,7 @@ PR comments require:
 
 - [UI Review enabled](/docs/manual-ui-review#enable-ui-review) for the project.
 - The project [linked to a GitHub repository](/docs/access#linked-projects).
-- The Chromatic GitHub App (`chromatic-com`) installed with access to that repository.
+- The [Chromatic GitHub App](/docs/access#github-app) (`chromatic-com`) installed with access to that repository.
 
 Then enable PR comments from your project’s Manage screen under **Notifications**.
 

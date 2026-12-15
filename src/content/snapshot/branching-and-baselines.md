@@ -107,11 +107,11 @@ If you use the “squash” or “rebase” merge feature on Pull Requests, then
 
 This means Chromatic has no way to tell, using git, that baselines accepted during the PR should “come over” to the main branch. Instead, we use git provider APIs to detect this situation. When running the squash/rebase merge commit, we’ll use the accepted baselines of the _most recent_ commit on the head branch of the PR.
 
-To ensure that Chromatic uses the correct baseline with “squash” or “rebase”, we recommend the following:
+What Chromatic needs to detect a “squash” or “rebase” merge depends on your Git provider:
 
-- **GitHub:** enable the Chromatic GitHub App (on the [Pull Request](/docs/review) screen)
-- **Bitbucket** will work out of the box
-- **GitLab or an unlinked project**, follow our process for [auto-accepting changes on main](/docs/branching-and-baselines#how-do-i-auto-accept-changes-on-main).
+- **GitHub:** you must install the [Chromatic GitHub App](/docs/access#github-app). Without it, Chromatic can't detect these merges.
+- **Bitbucket:** works out of the box.
+- **GitLab or an unlinked project:** follow our process for [auto-accepting changes on main](/docs/branching-and-baselines#how-do-i-auto-accept-changes-on-main).
 
 </details>
 
