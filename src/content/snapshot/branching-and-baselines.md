@@ -99,19 +99,17 @@ To leave them out, run the build for commit `D` with the `--ignore-last-build-on
 <details>
 <summary>How do baselines get preserved during squash and rebase-merging?</summary>
 
-Chromatic detects squash and rebase merges. Your baselines are preserved between branches, even when squashing or rebasing wipes the git history.
+Chromatic can detect squash and rebase merges and preserve your baselines between branches, even when squashing or rebasing wipes the git history. What it needs to do that depends on your Git provider:
+
+- **GitHub:** you must install the [Chromatic GitHub App](/docs/access#github-app). Without it, Chromatic can't detect these merges.
+- **Bitbucket:** works out of the box.
+- **GitLab or an unlinked project:** follow our process for [auto-accepting changes on main](/docs/branching-and-baselines#how-do-i-auto-accept-changes-on-main).
 
 If you use the “squash” or “rebase” merge feature on Pull Requests, then a commit is created on your base branch that is not a descendant of the commits for the PR. See the diagram below.
 
 ![Squash and rebase merges remove git history](../../images/squash-merge.png)
 
 This means Chromatic has no way to tell, using git, that baselines accepted during the PR should “come over” to the main branch. Instead, we use git provider APIs to detect this situation. When running the squash/rebase merge commit, we’ll use the accepted baselines of the _most recent_ commit on the head branch of the PR.
-
-What Chromatic needs to detect a “squash” or “rebase” merge depends on your Git provider:
-
-- **GitHub:** you must install the [Chromatic GitHub App](/docs/access#github-app). Without it, Chromatic can't detect these merges.
-- **Bitbucket:** works out of the box.
-- **GitLab or an unlinked project:** follow our process for [auto-accepting changes on main](/docs/branching-and-baselines#how-do-i-auto-accept-changes-on-main).
 
 </details>
 
