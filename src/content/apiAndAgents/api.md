@@ -808,16 +808,16 @@ A rejected request still uses up your other limits. In the example above, the qu
 
 Scopes follow a `subject:action` pattern. Requesting a scope grants access to the endpoints listed below, nothing more.
 
-| Scope            | What it unlocks                                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------------------------------ |
-| `user:read`      | `viewer` query: name, username, avatar, project count                                                        |
-| `account:read`   | `account` query: account name, avatar, projects list, usage, billing periods                                 |
-| `account:write`  | `account.subscription` field: billing and plan details                                                       |
-| `project:read`   | `project` query: project metadata, branch names, last build                                                  |
-| `project:write`  | Write operations on projects, currently creating a project (`projectCreate`)                                 |
-| `build:read`     | `build` query and anything associated with a build, including test results and accessibility results         |
-| `build:write`    | Write operations on builds, currently reviewing tests (`reviewTest`) and quarantining or unquarantining them |
-| `storybook:read` | `storybook` query: published Storybook URL and build link                                                    |
+| Scope            | What it unlocks                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user:read`      | `viewer` query: name, username, avatar, project count                                                                                          |
+| `account:read`   | `account` query: account name, avatar, projects list, usage, billing periods with included snapshots and overage, subscription plan and status |
+| `account:write`  | Creating service clients (`oAuthClientCreate`)                                                                                                 |
+| `project:read`   | `project` query: project metadata, branch names, last build                                                                                    |
+| `project:write`  | Write operations on projects, currently creating a project (`projectCreate`)                                                                   |
+| `build:read`     | `build` query and anything associated with a build, including test results and accessibility results                                           |
+| `build:write`    | Write operations on builds, currently reviewing tests (`reviewTest`) and quarantining or unquarantining them                                   |
+| `storybook:read` | `storybook` query: published Storybook URL and build link                                                                                      |
 
 ---
 
