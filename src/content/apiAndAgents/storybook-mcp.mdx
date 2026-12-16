@@ -203,22 +203,21 @@ After changing any MCP configuration, start a new agent session — most agents 
 </details>
 
 <details>
+<summary>Why do I get "does not support dynamic client registration" when authenticating?</summary>
 
-<summary>I hit error 'does not support dynamic client registration' when authenticating</summary>
-
-Chromatic doesn't support dynamic client registration, so your agent needs Chromatic's OAuth client ID. Let the `mcp-add` CLI write the configuration for you:
+Chromatic doesn't support dynamic client registration. If you're connecting to a private Storybook and your agent doesn't support client ID metadata documents (CIMD), configure it with Chromatic's OAuth client ID. The `mcp-add` CLI can write the configuration for you:
 
 ```bash
 npx mcp-add --type http --url "https://<BRANCH>--<APP-ID>.chromatic.com/mcp" --client-id "cdf3737dff9d485485968e50b63fd8b4" --scope project
 ```
 
-To edit the configuration by hand, see where the client ID goes in your agent's config below.
+To edit the configuration by hand, see [Where does the OAuth client ID go in my agent's config?](#client-id-config)
 
-Don't put your chromatic.com `token` cookie in an `Authorization` header. It's a session cookie, not an OAuth access token, and the MCP server doesn't accept it.
+Don't put your chromatic.com `token` cookie in an `Authorization` header. It's a browser session credential, not an OAuth token. Use OAuth to connect your agent.
 
 </details>
 
-<details>
+<details id="client-id-config">
 <summary>Where does the OAuth client ID go in my agent's config?</summary>
 
 Each agent expects a different key. Use the one for your tool:
