@@ -204,29 +204,17 @@ After changing any MCP configuration, start a new agent session — most agents 
 
 <details>
 
-<summary> I hit error 'does not support dynamic client registration' when authenticating </summary>
-This error typically occurs when you're trying to connect Chromatic MCP to a tool that does not support
-dynamic client registration. The alternative is using the bearer token:
+<summary>I hit error 'does not support dynamic client registration' when authenticating</summary>
 
-```json title=".mcp.json"
-{
-  "mcpServers": {
-    "your-chromatic-storybook-mcp": {
-      "type": "http",
-      "url": "https://<BRANCH>--<APP-ID>.chromatic.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_TOKEN_STRING_HERE"
-      }
-    }
-  }
-}
+Chromatic doesn't support dynamic client registration, so your agent needs Chromatic's OAuth client ID. Let the `mcp-add` CLI write the configuration for you:
+
+```bash
+npx mcp-add --type http --url "https://<BRANCH>--<APP-ID>.chromatic.com/mcp" --client-id "cdf3737dff9d485485968e50b63fd8b4" --scope project
 ```
 
-<strong>Notes</strong>
+To edit the configuration by hand, see where the client ID goes in your agent's config below.
 
-1. Find the `token` in the Application tab of the <strong>Developers Tools</strong> under chromatic.com cookies.
-   Use the `token`, not the `asset_token`.
-2. This method is only recommended for tools that don't support OAuth 2.0 with dynamic client registration. For other tools, always prefer using the `mcp-add` CLI with the `--client-id` parameter, as it handles authentication more securely.
+Don't put your chromatic.com `token` cookie in an `Authorization` header. It's a session cookie, not an OAuth access token, and the MCP server doesn't accept it.
 
 </details>
 
