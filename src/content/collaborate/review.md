@@ -29,7 +29,7 @@ Enable UI Review for your project on the Manage screen.
 
 ![Enable UI Review](../../images/uireview-for-docs.png)
 
-Once enabled, visit the Reviews tab in the web app sidebar. There you’ll be prompted to install the GitHub app or webhooks for GitLab/Bitbucket.
+Once enabled, visit the Reviews tab in the web app sidebar. There you’ll be prompted to install the [Chromatic GitHub App](/docs/access#github-app) or webhooks for GitLab or Bitbucket.
 
 <div class="aside">
 
