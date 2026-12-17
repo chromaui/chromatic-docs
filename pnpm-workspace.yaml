@@ -4,7 +4,7 @@ allowBuilds:
   lefthook: true
   sharp: true
 minimumReleaseAgeExclude:
-  - '@chromatic-com/tetra@3.2.19 || 3.3.0 || 4.2.1 || 4.2.2--canary.e02816c.0'
+  - '@chromatic-com/tetra@3.2.19 || 3.3.0 || 4.2.1 || 4.2.2--canary.170.b0a27c7.0'
 
 overrides:
   sharp: ^0.35.4

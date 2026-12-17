@@ -34,7 +34,7 @@
     "@astrojs/mdx": "^5.0.1",
     "@astrojs/react": "^5.0.0",
     "@astrojs/sitemap": "^3.7.1",
-    "@chromatic-com/tetra": "4.2.2--canary.e02816c.0",
+    "@chromatic-com/tetra": "4.2.2--canary.170.b0a27c7.0",
     "@docsearch/css": "^3.5.2",
     "@emotion/react": "^11.13.3",
     "@emotion/server": "^11.11.0",
