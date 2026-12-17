@@ -24,8 +24,8 @@ importers:
         specifier: ^3.7.1
         version: 3.7.1
       '@chromatic-com/tetra':
-        specifier: 4.2.2--canary.170.b0a27c7.0
-        version: 4.2.2--canary.170.b0a27c7.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react-dom@18.2.7)(@types/react@18.2.21)(framer-motion@11.0.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        specifier: 4.3.0
+        version: 4.3.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react-dom@18.2.7)(@types/react@18.2.21)(framer-motion@11.0.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@docsearch/css':
         specifier: ^3.5.2
         version: 3.5.2
@@ -393,8 +393,8 @@ packages:
     peerDependencies:
       storybook: ^0.0.0-0 || ^10.1.0 || ^10.1.0-0 || ^10.2.0-0 || ^10.3.0-0
 
-  '@chromatic-com/tetra@4.2.2--canary.170.b0a27c7.0':
-    resolution: {integrity: sha512-7ILr4jy6gMHlsQDSLdCWVhe1LS6zeleyFkAr+kniEXA0ze9Yt9/iwel6wKPlxo/5fhl2ElrNAle/SE97k0jlsQ==}
+  '@chromatic-com/tetra@4.3.0':
+    resolution: {integrity: sha512-C1ThZnRpZiaQtHuJJzzLMr55dFIeYqgr0YpPWp6l3oJL2dLzBVGXmIRPDU3EhV9Jm4PUSsUcw2W4psdglck2lg==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
       '@emotion/react': ^11.13.3
@@ -5484,7 +5484,7 @@ snapshots:
       - '@chromatic-com/cypress'
       - '@chromatic-com/playwright'
 
-  '@chromatic-com/tetra@4.2.2--canary.170.b0a27c7.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react-dom@18.2.7)(@types/react@18.2.21)(framer-motion@11.0.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+  '@chromatic-com/tetra@4.3.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react-dom@18.2.7)(@types/react@18.2.21)(framer-motion@11.0.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
       '@emotion/react': 11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0)
       '@emotion/styled': 11.14.0(@emotion/react@11.14.0(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0))(@types/react@18.2.21)(react@18.2.0)(supports-color@7.2.0)
