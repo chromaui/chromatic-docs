@@ -100,9 +100,29 @@ A couple more things to note:
 
 ### View current month's usage
 
-Find the current month's usage in the Plan section of the Billing page.
+The **Billed snapshots** chart on the Billing page shows how many billed snapshots your account has used so far this billing period and projects where usage will land by the end of it. Use it to catch rising usage before your invoice arrives, or to check whether changes you made to reduce usage, such as enabling [TurboSnap](/docs/turbosnap), are working.
 
-![monthly billed snapshots used](../../images/article-view-snapshots-billing-screen.png)
+![The Billed snapshots chart on the Billing page, with usage so far, the projected usage for the rest of the billing period, and the date the plan's included billed snapshots will be reached](../../images/billing-projection-chart.png)
+
+The solid line plots the billed snapshots you've used each day of the billing period. The dashed line continues it to the end of the period at your current pace. If you're projected to use all of your plan's included billed snapshots, a marker shows the date you'll reach them.
+
+Below the chart, you'll find:
+
+- **Used snapshots:** billed snapshots used so far this billing period.
+- **Additional charges:** charges so far for billed snapshots beyond your plan's included amount.
+- **Projected snapshots:** billed snapshots you're projected to use by the end of the billing period.
+- **Projected bill:** your estimated bill for the billing period. On paid self-serve plans, it includes your plan charge plus any projected additional billed snapshots.
+- **Included snapshots will be reached:** the date you're projected to use all of your plan's included billed snapshots.
+
+Projections are estimates based on your usage so far this billing period, so they change as you run builds. The timestamp next to the totals shows when the data was last updated, in UTC.
+
+To find out what's driving your usage, click **Trends (beta)** to open the [Trends dashboard](/docs/usage-trends), or **Usage report** for a breakdown by project in the [usage report](/docs/billing/usage-reports).
+
+<div class="aside">
+
+If your account shares a subscription with other accounts, the chart shows only the current account's billed snapshots, and **Additional charges** and **Projected bill** aren't shown.
+
+</div>
 
 ### Additional billed snapshots
 
