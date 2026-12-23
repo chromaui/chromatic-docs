@@ -124,7 +124,7 @@ Alternatively, you may consider upgrading to an enterprise plan for more billed 
 
 ### Usage alerts
 
-Usage alerts email you when your account's billed snapshots reach a threshold, so a spike in usage shows up before your invoice does. Set several thresholds, such as 50%, 80%, and 100%, to get a warning at each stage of the billing period.
+Usage alerts email you when your account's billed snapshots reach a threshold, so a spike in usage shows up before your invoice does. Set several thresholds, such as 50%, 80%, and 100%, to get a warning at each stage of the billing period. Thresholds can go over 100%, such as 150% or 200%, to track usage beyond your included amount.
 
 Manage alerts in the **Alerts** section of the Billing page. Each row shows the threshold and its equivalent, so you can see how many billed snapshots a percentage represents.
 
@@ -135,7 +135,7 @@ Self-serve paid plans start with an alert at 100% of your included billed snapsh
 #### Add an alert
 
 1. Click **Add alert**.
-2. Enter a percentage of your plan's included billed snapshots. Use a whole number from 1 to 1,000. Values over 100% track usage beyond your included amount.
+2. Enter a percentage of your plan's included billed snapshots. Use a whole number from 1 to 1,000.
 3. Click **Add alert** to save.
 
 ![The Add usage alert form with a threshold of 80% entered](../../images/billing-usage-alert-add.png)
@@ -150,9 +150,9 @@ If you set a custom alert as a number of billed snapshots before percentage thre
 
 #### When alerts are sent
 
-Chromatic checks your thresholds each time a build adds to your usage. You get one email per threshold in each billing period. If a single build crosses several thresholds, you get an email for each.
+Chromatic checks your thresholds each time a build adds to your usage. You get one email per threshold in each billing period. If a single build crosses several thresholds, you get an email for each. Every email reports your usage after that build, not the threshold you set.
 
-An alert only triggers when usage crosses its threshold after you add it. If you've already used 60% of your included billed snapshots and add a 50% alert, you won't get an email until you reach 50% in a later billing period.
+Adding an alert below your current usage doesn't send an email right away. For example, if you've already used 60% of your included billed snapshots and add a 50% alert, it first triggers in a later billing period, when a build takes your usage to 50% again.
 
 #### Respond to an alert
 
