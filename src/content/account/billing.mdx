@@ -118,53 +118,35 @@ Each plan comes with a specific number of included billed snapshots. If your usa
 
 2. **Paid plans:** Review and testing will not be interrupted. Additional billed snapshots beyond the included amount are charged at the end of the billing period.
 
-For information on the number of billed snapshots included in each plan and the cost of additional snapshots, refer to the [pricing page](https://www.chromatic.com/pricing). Set up [usage alerts](/docs/billing#usage-alerts) to get an email before you reach your included amount.
+For information on the number of billed snapshots included in each plan and the cost of additional snapshots, refer to the [pricing page](https://www.chromatic.com/pricing). A [default usage alert](/docs/billing#usage-alerts) emails you when you use all of your included billed snapshots, and you can add a custom alert for any other threshold.
 
 Alternatively, you may consider upgrading to an enterprise plan for more billed snapshots. Contact us via in-app chat or <a href="mailto:support@chromatic.com?Subject=Custom%20plan">email</a> to learn more.
 
 ### Usage alerts
 
-Usage alerts email you when your account's billed snapshots reach a threshold, so a spike in usage shows up before your invoice does. Set several thresholds, such as 50%, 80%, and 100%, to get a warning at each stage of the billing period. If your account can use [additional billed snapshots](/docs/billing#additional-billed-snapshots), you can also set thresholds over 100%, such as 150% or 200%.
+Usage alerts email you when your account's billed snapshots reach a threshold, so a spike in usage shows up before your invoice does. Manage them in the **Alerts** section of the Billing page.
 
-Manage alerts in the **Alerts** section of the Billing page. Each row shows the threshold and its equivalent, so you can see how many billed snapshots a percentage represents.
+![The Alerts section of the Billing page with the default alert enabled](../../images/billing-usage-alert.png)
 
-![The Alerts section of the Billing page, listing alerts at 50%, 80%, and 100% of the plan with the Add alert button highlighted](../../images/billing-usage-alert.png)
+#### Default alert
 
-Self-serve paid plans start with an alert at 100% of your included billed snapshots. You can remove it like any other alert.
+Your account has a default alert that's on automatically. When a build uses up your included billed snapshots, including any bonus ones, Chromatic emails you. It sends this email once per billing period.
 
-#### Add an alert
+To turn it off, click **Disable** next to **Default alert**. Click **Enable** to turn it back on.
 
-1. Click **Add alert**.
-2. Enter a percentage of your plan's included billed snapshots. Use a whole number from 1 to 1,000.
-3. Click **Add alert** to save.
+#### Custom alert
 
-![The Add usage alert form with a threshold of 80% entered](../../images/billing-usage-alert-add.png)
+Add a custom alert to get notified at a different threshold, such as before you reach your included billed snapshots. Click **Add alert** next to **Custom alert**, enter a **Snapshot threshold**, and click **Add alert**.
 
-You can add up to 20 alerts, each with a different threshold.
+For example, to get a notification when you use 90% of the 35,000 billed snapshots in the Starter plan, set the threshold to 31,500.
 
-#### Change an alert
+![The custom alert form with a snapshot threshold field](../../images/billing-usage-alert-custom.png)
 
-Alerts can't be edited. To change a threshold, remove the alert and add a new one.
-
-If you set a custom alert as a number of billed snapshots before percentage thresholds were introduced, it still works and appears in the list. New alerts use percentages, so you can't add it back in the same form after removing it.
-
-#### When alerts are sent
-
-Chromatic checks your thresholds each time a build adds to your usage. You get one email per threshold in each billing period. If a single build crosses several thresholds, you get an email for each. Every email reports your usage after that build, not the threshold you set.
-
-Adding an alert below your current usage doesn't send an email right away. For example, if you've already used 60% of your included billed snapshots and add a 50% alert, it first triggers in a later billing period, when a build takes your usage to 50% again.
-
-#### Respond to an alert
-
-The email shows your current usage and the days left in the billing period. To decide what to do next:
-
-- **Find the cause:** Click **View usage trend** in the email, then follow the steps to [investigate an increase](/docs/usage-trends#how-to-investigate-an-increase-in-billed-snapshots). For a breakdown by project, open the [usage report](/docs/billing/usage-reports).
-- **Reduce usage:** Enable [TurboSnap](/docs/turbosnap) to lower the number of billed snapshots each build incurs.
-- **Plan for higher usage:** If the increase is expected, compare the cost of [additional billed snapshots](/docs/billing#additional-billed-snapshots) with [changing plans](/docs/billing#change-plans).
+To edit or delete a custom alert, click **Change** or **Remove**.
 
 #### Alert email
 
-All alerts go to the **Alert email** address, which defaults to your [billing email](/docs/billing#email-invoices-to-your-billing-or-finance-manager). To send them somewhere else, click **Change email**, enter the address, and click **Update alert email**. The **Alert email** setting appears when you have at least one alert.
+Both alerts go to the **Alert email** address, which defaults to your [billing email](/docs/billing#email-invoices-to-your-billing-or-finance-manager). If you set up a usage alert before default alerts were introduced, its email address became your alert email. To send alerts somewhere else, click **Change email**, enter the address, and click **Update alert email**.
 
 If your alert address is a Google Group, Microsoft 365 group, or distribution list, configure it to accept mail from senders outside your organization. Otherwise, use an address that accepts external mail.
 
