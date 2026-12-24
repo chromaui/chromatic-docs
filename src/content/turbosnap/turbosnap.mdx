@@ -6,7 +6,7 @@ sidebar: { order: 1, label: 'Overview' }
 
 # Introduction to TurboSnap
 
-TurboSnap speeds up [UI Tests](/docs#test-how-uis-look--function) by skipping tests that your code changes could not have affected. It analyzes your project's Git history and builder's [dependency graph](https://webpack.js.org/concepts/dependency-graph/) to find which files changed since the last build and which tests depend on them. Chromatic captures new snapshots for those tests. For every other test, it reuses the snapshot from the test's baseline.
+TurboSnap uses your Git history and [dependency graph](https://webpack.js.org/concepts/dependency-graph/) to determine which [tests](/docs#test-how-uis-look--function) need new snapshots. For the rest, Chromatic reuses snapshots from previous builds, speeding up tests and reducing billed usage.
 
 TurboSnap is on by default for Storybook builds in Chromatic CLI 19.0.0 and later. See [Setup TurboSnap](/docs/turbosnap/setup) to check that it's working, adjust it for your project, or [turn it off](/docs/turbosnap/setup#turn-turbosnap-off).
 
