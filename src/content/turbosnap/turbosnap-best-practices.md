@@ -51,7 +51,7 @@ To use TurboSnap with `pull_request` events, follow the approach below.
 Create a separate workflow for Chromatic using the following strategy for the checkout step:
 
 ```yaml
-- uses: actions/checkout@v6
+- uses: actions/checkout@v7
   with:
     # 👇 Ensures Chromatic can read your full git history
     fetch-depth: 0

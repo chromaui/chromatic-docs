@@ -26,14 +26,14 @@ jobs:
         shard: [1, 2]
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.22.3
+          node-version: 26.15.1
       - name: Install dependencies
         run: npm ci
       - name: Run Playwright tests
@@ -57,7 +57,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.22.3
+          node-version: 26.15.1
       - name: Install dependencies
         run: npm ci
 
@@ -80,7 +80,7 @@ jobs:
 To run Playwright tests in parallel across shared CI jobs in GitLab, you can use the [`parallel`](https://docs.gitlab.com/ee/ci/yaml/index.html#parallel) option in your GitLab CI workflow. The job will be split into multiple smaller jobs running in parallel sequentially named based on the values of the environment variables. The results will be saved as an artifact and accessible by the Chromatic job when it runs.
 
 ```yaml title=".gitlab-ci.yml"
-image: node:krypton
+image: node:lithium
 
 stages:
   - UI_Tests
@@ -96,7 +96,7 @@ before_script:
 Playwright:
   stage: UI_Tests
   needs: []
-  image: mcr.microsoft.com/playwright:v1.65.1-noble
+  image: mcr.microsoft.com/playwright:v1.66.1-noble
   parallel: 2
   script:
     - npx playwright test --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL
@@ -122,10 +122,10 @@ version: 2.1
 executors:
   pw-noble-development:
     docker:
-      - image: mcr.microsoft.com/playwright:v1.65.1-noble
+      - image: mcr.microsoft.com/playwright:v1.66.1-noble
   chromatic-ui-testing:
     docker:
-      - image: cimg/node:24.22.3
+      - image: cimg/node:26.15.1
 
 jobs:
   Playwright:
@@ -200,7 +200,7 @@ pipeline {
         stage('Shard #1') {
           agent {
             docker {
-              image 'mcr.microsoft.com/playwright:v1.65.1-noble'
+              image 'mcr.microsoft.com/playwright:v1.66.1-noble'
               reuseNode true
             }
           }
@@ -220,7 +220,7 @@ pipeline {
         stage('Shard #2') {
           agent {
             docker {
-              image 'mcr.microsoft.com/playwright:v1.65.1-noble'
+              image 'mcr.microsoft.com/playwright:v1.66.1-noble'
               reuseNode true
             }
           }
@@ -278,7 +278,7 @@ blocks:
           os_image: ubuntu2404
         containers:
           - name: Plawyright
-            image: mcr.microsoft.com/playwright:v1.65.1-noble
+            image: mcr.microsoft.com/playwright:v1.66.1-noble
       jobs:
         - name: Run Playwright
           commands:
@@ -296,7 +296,7 @@ blocks:
     task:
       prologue:
         commands:
-          - sem-version node 24.22.3
+          - sem-version node 26.15.1
           - artifact pull workflow test-results
       secrets:
         - name: CHROMATIC_PROJECT_TOKEN
@@ -313,12 +313,12 @@ blocks:
 If you’re using a different CI provider, you’ll need to adapt your workflow to run Playwright tests in parallel across shared CI jobs and enable Chromatic to run after all instances have finished. Here’s an example of how you might do this in a generic CI provider.
 
 ```yml title="your-workflow.yml"
-image: node:krypton
+image: node:lithium
 
 - run:
     name: "Playwright"
     displayName: "Run Playwright tests"
-    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
     options:
       parallel: 2
       artifacts:

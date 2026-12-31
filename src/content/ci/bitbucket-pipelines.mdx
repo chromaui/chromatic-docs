@@ -19,7 +19,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
 <IntegrationSnippets>
   <Fragment slot="storybook">
     ```yml title="bitbucket-pipelines.yml"
-    image: node:krypton
+    image: node:lithium
 
     definitions:
       caches:
@@ -43,7 +43,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
   </Fragment>
   <Fragment slot="vitest">
     ```yml title="bitbucket-pipelines.yml"
-    image: node:krypton
+    image: node:lithium
 
     definitions:
       caches:
@@ -56,7 +56,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
             steps:
               - step:
                   name: "Vitest"
-                  image: mcr.microsoft.com/playwright:v1.65.1-noble
+                  image: mcr.microsoft.com/playwright:v1.66.1-noble
                   caches:
                     - npm
                     - node
@@ -80,7 +80,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
   </Fragment>
   <Fragment slot="playwright">
     ```yml title="bitbucket-pipelines.yml"
-    image: node:krypton
+    image: node:lithium
 
     definitions:
       caches:
@@ -93,7 +93,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
             steps:
               - step:
                   name: "Playwright"
-                  image: mcr.microsoft.com/playwright:v1.65.1-noble
+                  image: mcr.microsoft.com/playwright:v1.66.1-noble
                   caches:
                     - npm
                     - node
@@ -117,7 +117,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
   </Fragment>
   <Fragment slot="cypress">
     ```yml title="bitbucket-pipelines.yml"
-    image: node:krypton
+    image: node:lithium
 
     definitions:
       caches:
@@ -132,7 +132,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
               - step:
                 name: "Cypress"
                 # Configure the ELECTRON_EXTRA_LAUNCH_ARGS environment variable in your project settings to run Cypress tests with Chromatic.
-                image: cypress/browsers:node-24.22.1-chrome-156.0.8078.73-1-ff-159.0-edge-156.0.4314.50-1
+                image: cypress/browsers:node-26.15.1-chrome-159.0.8154.112-1-ff-162.0.2-edge-159.0.4402.72-1
                 caches:
                   - npm
                   - node
