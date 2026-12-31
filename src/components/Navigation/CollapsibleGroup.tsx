@@ -1,101 +1,88 @@
 import * as Collapsible from '@radix-ui/react-collapsible';
 import styled from '@emotion/styled';
-import { css } from '@emotion/react';
-import { typography, Icon, color, fontWeight, spacing } from '@chromatic-com/tetra';
+import { typography, Icon, fontWeight, spacing } from '@chromatic-com/tetra';
 import { isNestedTransformedGroup, type TransformedItem, type TransformedNavGroup } from './types';
 import { isChildActive, withBase } from './nav-utils';
 
-const Trigger = styled(Collapsible.Trigger, {
-  shouldForwardProp: (prop) => prop !== 'nested',
-})<{ nested?: boolean }>`
+const Trigger = styled(Collapsible.Trigger)`
   all: unset;
+  box-sizing: border-box;
   display: flex;
+  width: 100%;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: ${spacing[1]} 0;
   ${typography.body14}
-  color: ${color.slate600};
+  color: var(--text);
   cursor: pointer;
 
-  &[data-state='open'] .icon-wrapper {
+  &:hover {
+    background: var(--subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+  }
+
+  &[data-state='open'] {
+    color: var(--heading);
+    font-weight: ${fontWeight.bold};
+  }
+
+  svg {
+    flex: none;
+    color: var(--muted);
+    transition: transform 150ms ease-out;
+  }
+
+  &[data-state='open'] svg {
     transform: rotate(90deg);
-    transform-origin: center;
   }
-
-  ${({ nested }) =>
-    nested
-      ? css`
-          height: ${spacing[8]};
-        `
-      : css`
-          margin-bottom: 8px;
-          font-weight: ${fontWeight.semibold};
-        `}
 `;
 
-const IconWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 10px;
-  height: 10px;
-  transition: all 0.2s ease-in-out;
-`;
-
-const ContentWrapper = styled.div<{ isTimeline: boolean }>`
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  /* Makes the spacing between trigger and content
-  visually the same as non-timeline content */
-  ${({ isTimeline }) => isTimeline && `margin-top: -6px;`}
-
-  &:before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: ${({ isTimeline }) => (isTimeline ? 12 : 0)}px;
-    left: 4px;
-    width: 1px;
-    height: ${({ isTimeline }) => (isTimeline ? 'calc(100% - 24px);' : '100%')};
-    background-color: ${color.slate300};
-    z-index: 0;
-    border-radius: 9999px;
-  }
+const ContentWrapper = styled.div`
+  padding-left: 15px;
 `;
 
 const Link = styled.a`
-  all: unset;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  height: ${spacing[8]};
-`;
-
-const ContentItem = styled.div<{ isActive: boolean; isTimeline?: boolean }>`
   ${typography.body14}
-  color: ${({ isActive }) => (isActive ? color.blue500 : color.slate600)};
-  font-weight: ${fontWeight.regular};
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  padding-left: ${({ isTimeline }) => (isTimeline ? 0 : 20)}px;
+  display: block;
+  padding: ${spacing[1]} 0 ${spacing[1]} 20px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
 
   &:hover {
-    color: ${color.slate800};
+    background: var(--subtle);
+    color: var(--heading);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  &[aria-current] {
+    color: var(--link);
+    font-weight: ${fontWeight.bold};
   }
 `;
 
-const NestedContent = styled(Collapsible.Content)`
-  padding-left: 20px;
-`;
+const Bullet = styled.span`
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  translate: 0 -50%;
+  width: 7px;
+  height: 7px;
+  background: var(--muted);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--canvas);
 
-const Bullet = styled.div<{ isActive: boolean }>`
-  position: relative;
-  z-index: 1;
-  width: 9px;
-  height: 9px;
-  background-color: ${({ isActive }) => (isActive ? color.blue500 : color.slate300)};
-  border-radius: 100%;
-  box-shadow: white 0px 0px 0px 4px;
+  [aria-current] & {
+    background: currentColor;
+  }
 `;
 
 const CollapsibleItem = ({
@@ -113,11 +100,9 @@ const CollapsibleItem = ({
 
   return (
     <Collapsible.Content asChild>
-      <Link href={withBase(item.id)}>
-        {!!timeline && <Bullet isActive={isActive} />}
-        <ContentItem isActive={isActive} isTimeline={!!timeline}>
-          {item.label}
-        </ContentItem>
+      <Link href={withBase(item.id)} aria-current={isActive ? 'page' : undefined}>
+        {timeline && <Bullet />}
+        {item.label}
       </Link>
     </Collapsible.Content>
   );
@@ -127,31 +112,30 @@ export const CollapsibleGroup = ({
   group,
   url,
   isHome,
-  nested,
 }: {
   group: TransformedNavGroup;
   url: string;
   isHome?: boolean;
-  nested?: boolean;
   open?: boolean;
 }) => {
   const isSomeActive = isChildActive(group, url);
 
   return (
-    <Collapsible.Root defaultOpen={group.defaultOpen || isSomeActive}>
-      <Trigger nested={nested}>
+    <Collapsible.Root
+      defaultOpen={group.defaultOpen || isSomeActive}
+      data-section-start={group.sectionStart || undefined}
+    >
+      <Trigger>
+        <Icon size={10} name="arrowright" aria-hidden />
         {group.title}
-        <IconWrapper className="icon-wrapper">
-          <Icon size={10} name="arrowright" />
-        </IconWrapper>
       </Trigger>
-      <ContentWrapper isTimeline={!!group.timeline}>
+      <ContentWrapper>
         {group.items.map((item, j) => {
           if (isNestedTransformedGroup(item)) {
             return (
-              <NestedContent key={j}>
-                <CollapsibleGroup group={item} url={url} isHome={isHome} nested />
-              </NestedContent>
+              <Collapsible.Content key={j}>
+                <CollapsibleGroup group={item} url={url} isHome={isHome} />
+              </Collapsible.Content>
             );
           }
           return (

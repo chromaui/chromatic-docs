@@ -3,14 +3,14 @@ import { fontFamily } from '@chromatic-com/tetra';
 
 export const syntaxHighlighting = css`
   [data-remark-code-title] {
-    margin-top: 2em;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 1rem;
+    margin-top: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 1.5rem;
     font-size: 14px;
     font-family: ${fontFamily.mono};
     line-height: 1;
-    background: #f8f8f8;
-    color: #6a737d;
+    background: var(--subtle);
+    color: var(--muted);
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
 
@@ -25,10 +25,7 @@ export const syntaxHighlighting = css`
     margin: 1.5em 0;
 
     & + .aside {
-      margin-top: -1.5rem;
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin-top: -0.5rem;
     }
   }
 
@@ -41,27 +38,49 @@ export const syntaxHighlighting = css`
     }
 
     & + .aside {
-      margin-top: -1.5rem;
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin-top: -0.5rem;
     }
   }
 
   pre.astro-code {
-    background: #f8f8f8 !important;
+    /* The local layer covers the edge cue when the last column is visible. */
+    --code-bg: color-mix(in srgb, var(--canvas) 74%, black);
+    background:
+      linear-gradient(var(--code-bg), var(--code-bg)) right / 24px 100% no-repeat local,
+      linear-gradient(to right, transparent, var(--line)) right / 20px 100% no-repeat scroll,
+      var(--code-bg) !important;
+    box-shadow: inset 0 0 0 1px var(--line);
     position: relative;
   }
 
-  .astro-code code {
-    min-width: 100%;
+  /* Give long lines a visible scroll thumb where custom scrollbars are supported. */
+  .astro-code::-webkit-scrollbar {
+    height: 8px;
   }
 
-  .astro-code code .diff {
+  .astro-code::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: 4px;
+  }
+
+  .astro-code code {
+    --copy-space: 2rem;
+    background-color: transparent;
+    min-width: 100%;
+    padding-right: var(--copy-space);
+  }
+
+  .astro-code:is([data-language='text'], [data-language='plaintext']) {
+    grid-template-columns: minmax(0, 1fr);
+    white-space: pre-wrap;
+  }
+
+  /* Carry the line color behind the copy control while keeping the text clear. */
+  .astro-code code :is(.diff, .highlighted) {
     display: inline-block;
-    width: calc(100% + 48px);
-    padding: 0 24px;
-    margin: 0 -24px;
+    width: calc(100% + 48px + var(--copy-space));
+    padding: 0 calc(24px + var(--copy-space)) 0 24px;
+    margin: 0 calc(-24px - var(--copy-space)) 0 -24px;
     transition: background-color 0.5s;
   }
 
@@ -72,11 +91,10 @@ export const syntaxHighlighting = css`
 
   .astro-code code .diff.remove {
     background-color: #d73a4922;
-    opacity: 0.7;
   }
 
   .astro-code code .diff.remove::before {
-    color: #b31d28;
+    color: light-dark(#b31d28, var(--tetra-color-pink300));
     content: '-';
     transform: translateX(-6px);
   }
@@ -86,23 +104,23 @@ export const syntaxHighlighting = css`
   }
 
   .astro-code code .diff.add::before {
-    color: #22863a;
+    color: light-dark(#22863a, var(--tetra-color-green400));
     content: '+';
     transform: translateX(-6px);
   }
 
   .astro-code code .highlighted {
     z-index: 2;
-    display: inline-block;
-    width: calc(100% + 48px);
-    padding: 0 24px;
-    margin: 0 -24px;
-    background-color: #d9e8f2;
-    transition: background-color 0.5s;
+    background-color: var(--selected);
   }
 
   /* Code combination with asides */
   code-snippet-tabs {
+    [role='tabpanel'] > [data-remark-code-title]:first-child {
+      margin-top: 0;
+      border-radius: 0;
+    }
+
     pre {
       margin-top: 0;
       border-top-left-radius: 0;
@@ -110,10 +128,7 @@ export const syntaxHighlighting = css`
     }
 
     & + .aside {
-      margin-top: -1.5rem;
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin-top: -0.5rem;
     }
   }
 
@@ -127,6 +142,6 @@ export const syntaxHighlighting = css`
   .callout + pre.astro-code {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
-    border: 1px solid rgba(2, 113, 182, 0.1);
+    border: 1px solid var(--line);
   }
 `;

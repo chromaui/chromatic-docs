@@ -95,7 +95,7 @@ export const mockGroupStorybook: TransformedNavGroup = {
   ],
 };
 
-const mockModes: NestedTransformedGroup = {
+export const mockModes: NestedTransformedGroup = {
   hide: false,
   items: [
     {

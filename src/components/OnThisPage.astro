@@ -1,14 +1,12 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import { color, fontSize } from '@chromatic-com/tetra';
-import CopyMarkdown from './CopyMarkdown.astro';
+import { typography } from '@chromatic-com/tetra';
 
 type Props = {
   headings: MarkdownHeading[];
-  rawMarkdownUrl?: string;
 };
 
-const { headings, rawMarkdownUrl } = Astro.props;
+const { headings } = Astro.props;
 
 const tocHeadings = headings.map((heading) => {
   return heading.depth === 1 ? { ...heading, text: 'Overview' } : heading;
@@ -16,9 +14,8 @@ const tocHeadings = headings.map((heading) => {
 ---
 
 <aside>
-  <nav class="on-this-page">
-    {rawMarkdownUrl && <CopyMarkdown rawMarkdownUrl={rawMarkdownUrl} variant="sidebar" />}
-    <h2>On this page</h2>
+  <nav id="doc-outline" tabindex="-1" class="on-this-page" aria-label="On this page">
+    <h2 style={typography.subheading.styles}>On this page</h2>
     <ul>
       {
         tocHeadings.map((heading) => (
@@ -36,95 +33,83 @@ const tocHeadings = headings.map((heading) => {
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.on-this-page a')];
 
-  links[0].setAttribute('aria-current', 'true');
+  const headings = links.map((link) => document.getElementById(link.dataset.hash!));
+  let current: HTMLAnchorElement;
 
-  const setCurrent: IntersectionObserverCallback = (entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
+  function updateCurrent(event?: Event) {
+    // A jump can skip the entire section between two observer callbacks.
+    const index = headings.findLastIndex(
+      (heading) => heading?.getClientRects().length && heading.getBoundingClientRect().top <= 64
+    );
+    const atEnd =
+      window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const link = links[atEnd ? links.length - 1 : Math.max(0, index)];
+    if (!link || (link === current && event?.type !== 'resize')) return;
+    current?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'location');
+    current = link;
 
-      const headingID = target.id;
-      if (!headingID) continue;
-
-      const link = links.find((link) => link.dataset.hash === headingID);
-
-      if (link && link !== current) {
-        if (current) current.removeAttribute('aria-current');
-
-        link.setAttribute('aria-current', 'true');
-        current = link;
-
-        break;
-      }
+    const list = link.closest('ul')!;
+    if (
+      link.offsetTop < list.scrollTop ||
+      link.offsetTop + link.offsetHeight > list.scrollTop + list.clientHeight
+    ) {
+      list.scrollTop = link.offsetTop - list.clientHeight / 2;
     }
-  };
+  }
 
-  const toObserve = document.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]');
-
-  let current: HTMLAnchorElement | null = null;
-
-  const height = document.documentElement.clientHeight;
-  const bottom = 64;
-
-  const observer = new IntersectionObserver(setCurrent, {
-    rootMargin: `0px 0px ${bottom - height}px 0px`,
-  });
-
-  toObserve.forEach((h) => observer!.observe(h));
+  updateCurrent();
+  window.addEventListener('scroll', updateCurrent);
+  window.addEventListener('resize', updateCurrent);
 </script>
 
-<style
-  define:vars={{
-    slate600: color.slate600,
-    slate800: color.slate800,
-    fontSize: fontSize[14],
-  }}
->
+<style>
   .on-this-page {
-    top: 1rem;
-    position: sticky;
-    font-size: var(--fontSize);
-    margin-left: 3rem;
     display: none;
+    flex-direction: column;
+    max-height: var(--rail-height);
+    position: sticky;
+    top: 1.5rem;
+    font-size: 14px;
+    line-height: 20px;
   }
 
   h2 {
-    font-size: var(--fontSize);
-    margin-top: 0;
-    margin-bottom: 0.25rem;
+    color: var(--muted);
+    line-height: 28px;
+    margin: 0 0 8px;
   }
 
   ul {
+    position: relative;
     list-style: none;
     padding: 0;
     margin: 0;
-  }
-
-  li {
-    margin-left: calc(var(--depth) * 0.75rem);
-    padding: 0.25rem 0;
+    overscroll-behavior: contain;
+    overflow: auto;
+    scrollbar-width: thin;
   }
 
   a {
+    display: block;
     text-decoration: none;
-    color: var(--slate600);
-    transition:
-      transform 150ms ease-out,
-      color 150ms ease-out;
+    padding: 4px 0 4px calc(var(--depth) * 12px);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
 
-    &[aria-current='true'] {
-      color: #1ea7fd;
-    }
+  a[aria-current] {
+    color: var(--heading);
+    font-weight: 700;
+  }
 
-    &:hover {
-      color: #1ea7fd;
-    }
+  a:hover {
+    color: var(--heading);
+    background: var(--subtle);
+  }
 
-    &:focus {
-      outline: none;
-    }
-
-    &:active {
-      color: var(--slate600);
-    }
+  a:focus-visible {
+    outline-offset: -2px;
   }
 </style>

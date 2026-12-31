@@ -2,13 +2,18 @@ import styled from '@emotion/styled';
 import { Support } from '../Support';
 import { minMd, spacing } from '@chromatic-com/tetra';
 
-export const Container = styled.div`
+export const Container = styled.nav`
   display: flex;
+  min-width: 0;
   gap: ${spacing[4]};
   align-items: center;
 
   ${minMd} {
-    gap: ${spacing[6]};
+    position: sticky;
+    top: ${spacing[6]};
+    align-self: start;
+    max-height: var(--rail-height);
+    gap: ${spacing[4]};
     align-items: flex-start;
     flex-direction: column;
     flex-shrink: 0;

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
-import { Icon, color, fontWeight, typography } from '@chromatic-com/tetra';
+import { Icon, fontWeight, typography } from '@chromatic-com/tetra';
 import styled from '@emotion/styled';
 
 interface YouTubeCalloutProps {
@@ -16,7 +16,7 @@ interface YouTubeCalloutProps {
 const Details = styled.details`
   border-radius: 5px;
   box-shadow: 0 2px 5px 0 hsla(203, 50%, 30%, 0.15);
-  border: 1px solid hsla(203, 50%, 30%, 0.15);
+  border: 1px solid var(--line);
   overflow: hidden;
   cursor: pointer;
 
@@ -114,7 +114,7 @@ const Summary = styled.summary`
   display: flex !important;
   align-items: center;
   list-style: none;
-  color: ${color.blue500} !important;
+  color: var(--link) !important;
   ${typography.body14}
   font-weight: ${fontWeight.bold};
   padding: 10px 20px 10px 15px;

@@ -1,11 +1,34 @@
 import { DropdownMenu, DropdownMenuCheckboxItem, Icon } from '@chromatic-com/tetra';
+import styled from '@emotion/styled';
 import { ConfigOption } from './ConfigOption';
 import type {
   ConfigOption as ConfigOptionType,
   SupportedType,
 } from '../../../chromatic-config/generate-schema';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useOptionAnchors } from './useOptionAnchors';
+
+// Tetra forwards the class to the portalled menu. Its variant only styles the trigger.
+const PlatformMenu = styled(DropdownMenu)`
+  && {
+    background: light-dark(var(--canvas), var(--tetra-color-slate800));
+    border: 1px solid var(--line);
+    color: var(--heading);
+  }
+
+  [role='menuitemcheckbox'] {
+    color: inherit;
+    min-height: 36px;
+
+    &[data-highlighted] {
+      background: var(--subtle);
+    }
+
+    svg {
+      color: var(--link);
+    }
+  }
+`;
 
 export interface FilterableConfigOptionsProps {
   options: ConfigOptionType[];
@@ -22,23 +45,28 @@ export const FilterableConfigOptions = ({ options }: FilterableConfigOptionsProp
     'Config File': true,
   });
 
-  const filteredOptions = useMemo(() => {
-    const activeFilters = Object.keys(filters).filter((filter) => filters[filter as SupportedType]);
-    const filteredOptions = options.filter((option) =>
-      option.supports.some((support) => activeFilters.includes(support))
-    );
-    return filteredOptions;
-  }, [filters, options]);
+  const active = Object.keys(filters).filter((key) => filters[key as SupportedType]);
+  const label =
+    active.length === 3 ? 'Filter by platform' : active.join(' + ') || 'No platforms selected';
 
-  useOptionAnchors(filteredOptions);
+  const matchesPlatform = (option: ConfigOptionType) =>
+    option.supports.some((type) => filters[type]);
+
+  useOptionAnchors(options);
 
   return (
     <>
-      <p>
-        <DropdownMenu
+      <p id="platform-filter">
+        <PlatformMenu
+          variant="dark"
           label={
             <>
-              Filter by platform
+              {active.length !== 3 && (
+                <span style={{ position: 'absolute', clipPath: 'inset(50%)' }}>
+                  Filter by platform{' '}
+                </span>
+              )}
+              {label}
               <Icon name="filter" aria-hidden size={12} />
             </>
           }
@@ -65,16 +93,17 @@ export const FilterableConfigOptions = ({ options }: FilterableConfigOptionsProp
           >
             Config File
           </DropdownMenuCheckboxItem>
-        </DropdownMenu>
+        </PlatformMenu>
       </p>
-      {filteredOptions.length === 0 && (
+      {!options.some(matchesPlatform) && (
         <p className="callout">
-          No options found. Please make sure you've selected at least one platform from the "Filter
-          by platform" dropdown above.
+          {active.length
+            ? 'No options match this filter.'
+            : 'Select a platform above to see its options.'}
         </p>
       )}
-      {filteredOptions.map((option) => (
-        <ConfigOption key={option.option} {...option} />
+      {options.map((option) => (
+        <ConfigOption key={option.option} {...option} filtered={!matchesPlatform(option)} />
       ))}
     </>
   );

@@ -1,4 +1,5 @@
 ---
+import { installKey } from './article-link';
 import { TabItem, Tabs } from './Tabs';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 }
 ---
 
-<Tabs persistKey="chromatic-docs:install-snippets">
+<Tabs persistKey={installKey}>
   <TabItem label="npm">
     <slot name="npm" />
   </TabItem>

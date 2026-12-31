@@ -1,5 +1,13 @@
 import React from 'react';
-import { color, fontFamily, fontSize, HStack, spacing, Text, VStack } from '@chromatic-com/tetra';
+import {
+  color,
+  fontFamily,
+  fontSize,
+  HStack,
+  spacing,
+  Text as TetraText,
+  VStack,
+} from '@chromatic-com/tetra';
 import styled from '@emotion/styled';
 import type {
   ConfigOption as ConfigOptionType,
@@ -8,9 +16,13 @@ import type {
 import { optionSlug } from './optionSlug';
 import { shouldShowOptionKey } from './shouldShowOptionKey';
 
+const Text = styled(TetraText)`
+  color: inherit;
+`;
+
 const Name = styled.h3`
   font-family: ${fontFamily.mono};
-  color: ${color.slate800};
+  color: var(--heading);
   && {
     margin: 0 0 ${spacing[1]} 0;
   }
@@ -57,6 +69,11 @@ const FormattedType = ({ value }: { value: string | string[] }) => {
 const ConfigOptionContainer = styled(VStack)`
   margin-top: ${spacing[12]};
   margin-bottom: ${spacing[12]};
+
+  /* A fragment link reveals just its destination without resetting the filter. */
+  &[data-filtered]:not(:has(.config-option:target)) {
+    display: none;
+  }
 `;
 
 const Item = styled(HStack)``;
@@ -69,25 +86,26 @@ const Tag = styled.div<{ type: SupportedType }>`
   border-radius: 4px;
   color: ${({ type }) => {
     if (type === 'GitHub Action') {
-      return color.green600;
+      return `light-dark(color-mix(in srgb, ${color.green600} 65%, black), ${color.green300})`;
     } else if (type === 'CLI') {
-      return color.blue600;
+      return 'var(--link)';
     }
 
-    return color.purple600;
+    return `light-dark(${color.purple600}, ${color.purple200})`;
   }};
   background-color: ${({ type }) => {
     if (type === 'GitHub Action') {
-      return color.green100;
+      return `light-dark(${color.green100}, color-mix(in srgb, ${color.green500} 12%, transparent))`;
     } else if (type === 'CLI') {
-      return color.blue100;
+      return 'var(--selected)';
     }
 
-    return color.purple100;
+    return `light-dark(${color.purple100}, color-mix(in srgb, ${color.purple300} 14%, transparent))`;
   }};
 `;
 
 export interface ConfigOptionProps extends ConfigOptionType {
+  filtered?: boolean;
   supports: SupportedType[];
   // Render-time fields emitted by formatOption. Raw data (stories, direct
   // consumers) omits them: hasConfigKey defaults the Option row to showing,
@@ -107,16 +125,35 @@ export const ConfigOption = ({
   supports,
   hasConfigKey,
   anchorId,
+  filtered,
   default: defaultValue,
 }: ConfigOptionProps) => {
   const slug = anchorId ?? optionSlug(option);
 
   return (
-    <ConfigOptionContainer gap={4} align="flex-start">
+    <ConfigOptionContainer data-filtered={filtered || undefined} gap={4} align="flex-start">
       <VStack gap={1} marginBottom={2}>
         <Name className="config-option" id={slug || undefined}>
           {name}
         </Name>
+        {filtered && (
+          <Text as="span" variant="body14">
+            Outside your platform filter.{' '}
+            <a
+              href="#options"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                requestAnimationFrame(() =>
+                  document
+                    .querySelector<HTMLButtonElement>('#platform-filter button')
+                    ?.focus({ preventScroll: true })
+                );
+              }}
+            >
+              Back to filters
+            </a>
+          </Text>
+        )}
         <HStack align="center" gap={2}>
           {supports.map((type) => (
             <Tag key={type} type={type}>

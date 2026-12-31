@@ -9,13 +9,31 @@ export const link = css`
       cursor: pointer;
     }
 
-    &:focus {
-      outline: none;
-    } //hides outline in FF
-
     &:link,
     &:visited {
-      color: #444;
+      color: var(--article-link);
+    }
+  }
+
+  a[href]:not([role='tab'], .autolink-header, .button, .anchorjs-link) {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+
+    *:is(b, strong, code) {
+      color: inherit;
+    }
+
+    &:is(:hover, :focus-visible) {
+      text-decoration-line: underline;
+    }
+
+    &:hover {
+      color: var(--heading);
+    }
+
+    &:focus-visible {
+      outline-offset: 4px;
+      border-radius: 3px;
     }
   }
 
@@ -23,10 +41,10 @@ export const link = css`
     display: inline-block;
 
     &.primary {
-      color: #1ea7fd;
+      color: var(--article-link);
       &:link,
       &:visited {
-        color: #1ea7fd;
+        color: var(--article-link);
       }
       &:active {
         color: #059dfd;
@@ -43,10 +61,10 @@ export const link = css`
       }
     }
     &.tertiary {
-      color: #666;
+      color: var(--muted);
       &:link,
       &:visited {
-        color: #666;
+        color: var(--muted);
       }
       &:active {
         color: #595959;

@@ -7,7 +7,9 @@ export const base = css`
   textarea,
   select {
     font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    outline: none;
+    &:focus-visible {
+      outline: 2px solid var(--link);
+    }
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -71,25 +73,26 @@ export const base = css`
 
   hr {
     border: none;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--line);
     clear: both;
     margin-bottom: 1.25rem;
   }
 
   code {
-    display: inline-block;
-    vertical-align: baseline;
+    display: inline;
 
     font-family: ${fontFamily.mono};
-    font-size: 85%; // Relative font size based on size of surrounding text
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 0.875em;
     line-height: 1;
     -webkit-text-size-adjust: 100%;
 
-    padding: 3px 5px;
-    color: var(--tetra-color-slate800);
-    background-color: var(--tetra-color-slate100);
+    padding: 1px 3px;
+    color: var(--heading);
+    background-color: var(--subtle);
     border-radius: 3px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-decoration-break: clone;
   }
 
   pre {
@@ -97,12 +100,14 @@ export const base = css`
     border-radius: 4px;
 
     code {
+      color: inherit;
       display: block;
       line-height: 1.6;
       background-color: inherit;
       border: none;
       padding: 0;
-      font-size: 90%;
+      font-size: 14px;
+      max-width: none;
     }
   }
 
@@ -110,6 +115,8 @@ export const base = css`
     vertical-align: baseline;
 
     font-family: ${fontFamily.mono};
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-size: 85%; // Relative font size based on size of surrounding text
     line-height: 1;
     -webkit-text-size-adjust: 100%;
@@ -117,8 +124,8 @@ export const base = css`
 
   kbd:not(:has(kbd)) {
     padding: 3px 5px;
-    background-color: var(--tetra-color-slate100);
+    background-color: var(--subtle);
     border-radius: 3px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--line);
   }
 `;

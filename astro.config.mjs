@@ -31,7 +31,7 @@ export default defineConfig({
       [
         rehypeShiki,
         {
-          theme: 'github-light',
+          theme: 'github-dark-default',
           transformers: [transformerNotationHighlight(), transformerNotationDiff()],
         },
       ],

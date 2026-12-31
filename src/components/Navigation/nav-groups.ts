@@ -28,7 +28,6 @@ const rawNavGroups = [
     title: 'Overview',
     items: overview,
     defaultOpen: true,
-    timeline: true,
   },
   {
     title: 'Visual Tests',
@@ -88,6 +87,7 @@ const rawNavGroups = [
   },
   {
     title: 'Vitest',
+    sectionStart: true,
     items: vitest,
   },
   {
@@ -104,6 +104,7 @@ const rawNavGroups = [
   },
   {
     title: 'Account',
+    sectionStart: true,
     items: account,
   },
   {
