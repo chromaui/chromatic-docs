@@ -21,6 +21,7 @@ export const buttonStyles = css`
   ${typography.body14}
   font-weight: ${fontWeight.bold};
 
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -32,7 +33,7 @@ export const buttonStyles = css`
 
   &:hover {
     background-color: rgba(30, 167, 253, 0.14);
-    color: ${color.blue500};
+    color: var(--link);
   }
 `;
 
@@ -45,12 +46,12 @@ export const DropdownTrigger = styled(Popover.Trigger, {
   background-color: ${({ isActive }) => isActive && 'rgba(30, 167, 253, 0.07)'};
   color: ${({ isActive }) => {
     if (isActive) return color.blue500;
-    return color.slate500;
+    return 'var(--muted)';
   }};
 
   &[data-state='open'] {
     background-color: rgba(30, 167, 253, 0.14);
-    color: ${color.blue500};
+    color: var(--link);
   }
 
   &[data-state='open'] > .CaretDown {

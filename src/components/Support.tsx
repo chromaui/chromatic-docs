@@ -1,16 +1,28 @@
-import { Button, fontWeight, minMd, spacing } from '@chromatic-com/tetra';
+import { Button, fontWeight, minMd, typography } from '@chromatic-com/tetra';
 import styled from '@emotion/styled';
 
 const Trigger = styled(Button)`
   align-self: flex-start;
-  width: ${spacing[48]};
+
+  && {
+    color: var(--muted);
+    box-shadow: none;
+    padding: 0;
+    ${typography.body14}
+    height: 28px;
+    font-weight: ${fontWeight.regular};
+
+    &:hover {
+      background: var(--subtle);
+      color: var(--heading);
+    }
+  }
   flex: none;
-  font-weight: ${fontWeight.bold};
 
   display: none;
 
   ${minMd} {
-    display: block;
+    display: inline-flex;
   }
 `;
 
@@ -22,7 +34,14 @@ export function Support({ ...props }) {
   };
 
   return (
-    <Trigger variant="outline" color="slate" size="sm" onClick={openChat} {...props}>
+    <Trigger
+      leftIcon="support"
+      variant="outline"
+      color="slate"
+      size="sm"
+      onClick={openChat}
+      {...props}
+    >
       Get support
     </Trigger>
   );

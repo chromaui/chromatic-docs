@@ -15,10 +15,10 @@ interface Props {
 
 const { navGroups, flatNavItems, url } = Astro.props;
 
-const activeItem = flatNavItems.find((item) => withBase(item.id) === url) || flatNavItems[0];
+const activeItem = flatNavItems.find((item) => withBase(item.id) === url);
 ---
 
-<Container>
+<Container aria-label="Documentation">
   <Search />
   <CompactNav client:only="react" groups={navGroups} activeItem={activeItem} url={url} />
   <SideNav client:load sidebarGroups={navGroups} url={url} />

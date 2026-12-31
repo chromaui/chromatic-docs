@@ -4,6 +4,20 @@ import { minMd } from '@chromatic-com/tetra';
 import type { TransformedNavGroup, TransformedItem } from '../types';
 
 const NavDropdownMenu = styled(DropdownMenu)`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  span:last-child {
+    flex-shrink: 0;
+    max-width: 75%;
+  }
+
   ${minMd} {
     display: none;
   }
@@ -11,12 +25,18 @@ const NavDropdownMenu = styled(DropdownMenu)`
 
 interface CompactNavProps {
   groups: TransformedNavGroup[];
-  activeItem: TransformedItem;
+  activeItem?: TransformedItem;
   url: string;
 }
 
 export const CompactNav = ({ groups, activeItem, url }: CompactNavProps) => {
-  const label = `Docs » ${activeItem.breadcrumb}`;
+  const label = activeItem ? (
+    <>
+      <span>Docs » {activeItem.breadcrumb}</span> <span>» {activeItem.label}</span>
+    </>
+  ) : (
+    'Docs'
+  );
 
   return <NavDropdownMenu label={label} groups={groups} url={url} />;
 };

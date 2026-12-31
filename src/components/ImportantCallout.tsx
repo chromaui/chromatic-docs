@@ -15,9 +15,9 @@ const Wrapper = styled.div`
   align-items: stretch;
   font-size: 14px;
   line-height: 20px;
-  color: ${color.slate800};
-  background: ${color.yellow50};
-  border: 1px solid ${color.yellow200};
+  color: var(--text);
+  background: color-mix(in srgb, ${color.yellow400} 10%, transparent);
+  border: 1px solid var(--line);
   border-radius: 4px;
   margin-bottom: 1.5em;
   overflow: hidden;
@@ -36,8 +36,8 @@ const IconColumn = styled.div`
   align-items: center;
   justify-content: center;
   padding: 0 ${spacing[4]};
-  background: ${color.yellow100};
-  color: ${color.orange600};
+  background: var(--subtle);
+  color: ${color.yellow300};
 `;
 
 const Body = styled.div`

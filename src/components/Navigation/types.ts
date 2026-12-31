@@ -57,6 +57,7 @@ export interface NestedTransformedGroup {
 }
 
 export interface TransformedNavGroup {
+  sectionStart?: boolean;
   title: string;
   items: TransformedNavGroupItem[];
   defaultOpen?: boolean;

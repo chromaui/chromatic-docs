@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { screen } from 'storybook/test';
+import { screen, expect } from 'storybook/test';
 import { FilterableConfigOptions } from './FilterableConfigOptions';
 import type { ConfigOption as ConfigOptionType } from '../../../chromatic-config/generate-schema';
 
@@ -96,6 +96,9 @@ export const FilterOptions: Story = {
 
     await userEvent.click(FilterButton);
     await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'GitHub Action' }));
+    await expect(FilterButton).toHaveAccessibleName('Filter by platform Config File');
+    await expect(canvas.getByText('Branch name')).not.toBeVisible();
+    await expect(canvas.getByText('Auto accept changes')).toBeVisible();
   },
 };
 
@@ -115,5 +118,7 @@ export const NoOptions: Story = {
 
     await userEvent.click(FilterButton);
     await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Config File' }));
+    await expect(FilterButton).toHaveAccessibleName('Filter by platform No platforms selected');
+    await expect(canvas.getByText('Select a platform above to see its options.')).toBeVisible();
   },
 };

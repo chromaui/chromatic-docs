@@ -1,18 +1,47 @@
-import { cssVariables } from '@chromatic-com/tetra';
+import { color, cssVariables } from '@chromatic-com/tetra';
 
 export const globalStyles = /*css*/ `
   ${cssVariables}
 
   :root {
-    --accent: 136, 58, 234;
-    --accent-light: 224, 204, 250;
-    --accent-dark: 49, 10, 101;
-    --accent-gradient: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 30%,
-      white 60%
-    );
+    --canvas: ${color.slate900};
+    --heading: ${color.white};
+    --text: ${color.slate300};
+    --muted: ${color.slate400};
+    --link: ${color.blue300};
+    --article-link: ${color.blue400};
+    --line: ${color.whiteTr10};
+    --subtle: ${color.whiteTr05};
+    --selected: ${color.blueTr10};
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 32px;
+    z-index: 100;
+    padding: 8px 12px;
+    background: var(--canvas);
+    color: var(--heading);
+    border-radius: 4px;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  @media (width < 1100px) {
+    .skip-outline { display: none; }
   }
 
   * {
@@ -22,7 +51,7 @@ export const globalStyles = /*css*/ `
   }
 
   html {
-    outline: none;
+    scroll-padding-top: 2rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -31,7 +60,8 @@ export const globalStyles = /*css*/ `
   body {
     font-family: "Nunito Sans", "Helvetica Neue", Helvetica, Arial,
       sans-serif;
-    background: #fff;
+    background: var(--canvas);
+    color: var(--text);
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;

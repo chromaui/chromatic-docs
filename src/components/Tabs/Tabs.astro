@@ -1,5 +1,4 @@
 ---
-import { color } from '@chromatic-com/tetra';
 import { processPanels } from './rehype-tabs';
 
 interface Props {
@@ -42,13 +41,7 @@ const { html, panels } = processPanels(panelHtml);
   <Fragment set:html={html} />
 </code-snippet-tabs>
 
-<style
-  define:vars={{
-    blue500: color.blue500,
-    slate500: color.slate500,
-    blackTr10: color.blackTr10,
-  }}
->
+<style>
   code-snippet-tabs {
     display: block;
   }
@@ -65,7 +58,7 @@ const { html, panels } = processPanels(panelHtml);
     width: max-content;
     min-width: 100%;
     list-style: none;
-    box-shadow: var(--blackTr10) 0 -1px 0px 0px inset;
+    box-shadow: var(--line) 0 -1px 0px 0px inset;
     padding: 0;
     margin: 0;
   }
@@ -78,19 +71,22 @@ const { html, panels } = processPanels(panelHtml);
   .tab > [role='tab'] {
     display: flex;
     align-items: center;
-    height: 2.5rem;
-    padding: 0 1rem;
+    line-height: 20px;
+    font-size: 14px;
+    padding: 10px 15px;
     text-decoration: none;
-    color: var(--slate500);
+    color: var(--muted);
     font-weight: 700;
     white-space: nowrap;
   }
   .tab [role='tab'][aria-selected='true'] {
-    color: var(--blue500);
-    box-shadow: var(--blue500) 0 -3px 0 0 inset;
+    color: var(--link);
+    box-shadow: var(--link) 0 -3px 0 0 inset;
   }
+  .tab > [role='tab']:hover,
   .tab > [role='tab']:focus-visible {
-    background-color: rgba(30, 167, 253, 0.14);
+    outline-offset: -2px;
+    background-color: var(--subtle);
   }
 </style>
 

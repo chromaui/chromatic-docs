@@ -42,10 +42,10 @@ const Heading = ({ level = 2, children }: { level?: number; children: React.Reac
 
 const CodeExample = () => (
   <pre
-    className="astro-code github-light"
+    className="astro-code github-dark-default"
     style={{
-      backgroundColor: '#fff',
-      color: '#24292e',
+      backgroundColor: '#0d1117',
+      color: '#e6edf3',
       overflowX: 'auto',
     }}
     tabIndex={0}
@@ -53,38 +53,38 @@ const CodeExample = () => (
   >
     <code>
       <span className="line">
-        <span style={{ color: '#6A737D' }}># Install Chromatic</span>
+        <span style={{ color: '#8b949e' }}># Install Chromatic</span>
       </span>
       {'\n'}
       <span className="line">
-        <span style={{ color: '#6F42C1' }}>$</span>
-        <span style={{ color: '#032F62' }}> npm</span>
-        <span style={{ color: '#032F62' }}> install</span>
-        <span style={{ color: '#005CC5' }}> --save-dev</span>
-        <span style={{ color: '#032F62' }}> chromatic</span>
+        <span style={{ color: '#d2a8ff' }}>$</span>
+        <span style={{ color: '#a5d6ff' }}> npm</span>
+        <span style={{ color: '#a5d6ff' }}> install</span>
+        <span style={{ color: '#79c0ff' }}> --save-dev</span>
+        <span style={{ color: '#a5d6ff' }}> chromatic</span>
       </span>
       {'\n'}
       <span className="line" />
       {'\n'}
       <span className="line">
-        <span style={{ color: '#6A737D' }}>
+        <span style={{ color: '#8b949e' }}>
           # Use your project token and run the following command
         </span>
       </span>
       {'\n'}
       <span className="line">
-        <span style={{ color: '#6A737D' }}># in your project directory</span>
+        <span style={{ color: '#8b949e' }}># in your project directory</span>
       </span>
       {'\n'}
       <span className="line">
-        <span style={{ color: '#6F42C1' }}>$</span>
-        <span style={{ color: '#032F62' }}> npx</span>
-        <span style={{ color: '#032F62' }}> chromatic</span>
-        <span style={{ color: '#005CC5' }}> --project-token</span>
-        <span style={{ color: '#D73A49' }}> &lt;</span>
-        <span style={{ color: '#032F62' }}>YOUR_PROJECT_TOKE</span>
-        <span style={{ color: '#24292E' }}>N</span>
-        <span style={{ color: '#D73A49' }}>&gt;</span>
+        <span style={{ color: '#d2a8ff' }}>$</span>
+        <span style={{ color: '#a5d6ff' }}> npx</span>
+        <span style={{ color: '#a5d6ff' }}> chromatic</span>
+        <span style={{ color: '#79c0ff' }}> --project-token</span>
+        <span style={{ color: '#ff7b72' }}> &lt;</span>
+        <span style={{ color: '#a5d6ff' }}>YOUR_PROJECT_TOKE</span>
+        <span style={{ color: '#e6edf3' }}>N</span>
+        <span style={{ color: '#ff7b72' }}>&gt;</span>
       </span>
       {'\n'}
       <span className="line" />
@@ -359,10 +359,10 @@ export const Disclosure: Story = {
           entries should likely be added to your <code>.gitignore</code> file:
         </p>
         <pre
-          className="astro-code github-light"
+          className="astro-code github-dark-default"
           style={{
-            backgroundColor: '#fff',
-            color: '#24292e',
+            backgroundColor: '#0d1117',
+            color: '#e6edf3',
             overflowX: 'auto',
           }}
           tabIndex={0}

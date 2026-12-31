@@ -13,9 +13,12 @@ const Wrapper = styled.div`
   align-items: stretch;
   font-size: 14px;
   line-height: 20px;
-  color: ${color.slate700};
-  background: ${color.purple50};
-  border: 1px solid ${color.purple100};
+  color: var(--text);
+  background: light-dark(
+    ${color.purple50},
+    color-mix(in srgb, ${color.purple400} 12%, transparent)
+  );
+  border: 1px solid var(--line);
   border-radius: 4px;
   margin-bottom: 1.5em;
   overflow: hidden;
@@ -34,8 +37,8 @@ const IconColumn = styled.div`
   align-items: center;
   justify-content: center;
   padding: 0 ${spacing[4]};
-  background: ${color.purple100};
-  color: ${color.purple500};
+  background: light-dark(${color.purple100}, var(--subtle));
+  color: light-dark(${color.purple500}, ${color.purple200});
 `;
 
 const Body = styled.div`
@@ -53,7 +56,7 @@ const Body = styled.div`
 
   a {
     // require !important to override base link styles
-    color: ${color.purple500} !important;
+    color: light-dark(${color.purple500}, ${color.purple200}) !important;
     font-weight: ${fontWeight.regular};
     // purple vs body text is under 3:1, so links need an underline (WCAG 1.4.1)
     text-decoration: underline;

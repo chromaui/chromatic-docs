@@ -3,6 +3,7 @@ import { CompactNav } from './CompactNav';
 import type { TransformedItem } from '../types';
 import {
   mockGroupOverview,
+  mockModes,
   mockGroupStorybook,
   mockGroupWithNested,
 } from '../CollapsibleGroup.stories';
@@ -25,6 +26,13 @@ export const Collapsed = {
     groups: [mockGroupOverview, mockGroupStorybook],
     activeItem: mockGroupOverview.items[0] as TransformedItem,
     url: '',
+  },
+} satisfies Story;
+
+export const OutsideSidebar = {
+  args: {
+    groups: [mockGroupOverview, mockGroupStorybook],
+    url: '/docs/faq/example',
   },
 } satisfies Story;
 
@@ -54,7 +62,7 @@ export const MultipleGroups = {
 export const NestedGroups = {
   args: {
     groups: [mockGroupOverview, mockGroupWithNested],
-    activeItem: mockGroupWithNested.items[0] as TransformedItem,
+    activeItem: mockModes.items[1] as TransformedItem,
     url: '/docs/themes',
   },
   decorators: [(storyFn) => <div style={{ height: '800px' }}>{storyFn()}</div>],

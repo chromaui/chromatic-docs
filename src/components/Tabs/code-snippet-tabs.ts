@@ -1,3 +1,5 @@
+import { installKey } from '../article-link';
+
 const readStoredTab = (key: string): string | null => {
   try {
     return localStorage.getItem(key);
@@ -20,6 +22,8 @@ export class CodeSnippetTabs extends HTMLElement {
   panels: HTMLElement[] = [];
   storageKey: string | null = null;
 
+  private hadOverride = false;
+
   connectedCallback() {
     this.storageKey = this.getAttribute('data-persist-key');
 
@@ -27,18 +31,13 @@ export class CodeSnippetTabs extends HTMLElement {
     this.tabs = [...tablist.querySelectorAll<HTMLAnchorElement>('[role="tab"]')];
     this.panels = [...this.querySelectorAll<HTMLElement>(':scope > [role="tabpanel"]')];
 
-    // Default to the last tab the user selected, if it exists in this group.
-    const storedLabel = this.storageKey && readStoredTab(this.storageKey);
-    if (storedLabel) {
-      const index = this.tabs.findIndex((tab) => tab.textContent?.trim() === storedLabel);
-      if (index > 0) this.switchTab(this.tabs[index], index, false);
-    }
+    this.restoreSelection();
 
     this.tabs.forEach((tab, i) => {
       // Handle clicks for mouse users
       tab.addEventListener('click', (e) => {
         e.preventDefault();
-        const currentTab = tablist.querySelector('[aria-selected]');
+        const currentTab = tablist.querySelector('[aria-selected="true"]');
         if (e.currentTarget !== currentTab) {
           this.switchTab(e.currentTarget as HTMLAnchorElement, i);
         }
@@ -68,6 +67,26 @@ export class CodeSnippetTabs extends HTMLElement {
     });
   }
 
+  restoreSelection(fromHistory = false) {
+    // A shared command applies only to this visit. Never save it on restoration.
+    if (this.storageKey) {
+      const shared =
+        this.storageKey === installKey
+          ? new URLSearchParams(location.search).get('package-manager')
+          : null;
+      // Hash-only navigation must not reset an unsaved choice when storage is blocked.
+      if (fromHistory && shared === null && !this.hadOverride) return;
+      this.hadOverride = shared !== null;
+      const match = (label: string | null) =>
+        this.tabs.findIndex((tab) => tab.textContent?.trim() === label);
+      const override = match(shared);
+      const index = override >= 0 ? override : Math.max(0, match(readStoredTab(this.storageKey)));
+      if (this.tabs[index]?.getAttribute('aria-selected') !== 'true') {
+        this.switchTab(this.tabs[index], index, false);
+      }
+    }
+  }
+
   switchTab(newTab: HTMLAnchorElement | null | undefined, index: number, focus = true) {
     if (!newTab) return;
 
@@ -89,9 +108,22 @@ export class CodeSnippetTabs extends HTMLElement {
     if (focus) newTab.focus({ preventScroll: true });
     this.scrollTabIntoView(newTab);
 
-    // Remember the user's choice so other tab groups can default to it.
-    if (this.storageKey && newTab.textContent) {
-      writeStoredTab(this.storageKey, newTab.textContent.trim());
+    // Only the initiating tab moves focus and updates its peers.
+    if (focus && this.storageKey && newTab.textContent) {
+      const label = newTab.textContent.trim();
+      writeStoredTab(this.storageKey, label);
+      if (this.storageKey === installKey) {
+        const url = new URL(location.href);
+        if (url.searchParams.has('package-manager')) {
+          url.searchParams.set('package-manager', label);
+          history.replaceState(history.state, '', url);
+        }
+      }
+      for (const group of document.querySelectorAll<CodeSnippetTabs>('code-snippet-tabs')) {
+        if (group === this || group.storageKey !== this.storageKey) continue;
+        const peer = group.tabs.findIndex((tab) => tab.textContent?.trim() === label);
+        if (peer !== -1) group.switchTab(group.tabs[peer], peer, false);
+      }
     }
   }
 
@@ -113,4 +145,9 @@ export class CodeSnippetTabs extends HTMLElement {
 
 if (!customElements.get('code-snippet-tabs')) {
   customElements.define('code-snippet-tabs', CodeSnippetTabs);
+  window.addEventListener('popstate', () => {
+    for (const group of document.querySelectorAll<CodeSnippetTabs>('code-snippet-tabs')) {
+      if (group.storageKey === installKey) group.restoreSelection(true);
+    }
+  });
 }

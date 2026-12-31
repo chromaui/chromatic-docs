@@ -74,6 +74,13 @@ export const NestedDeepActive: Story = {
   },
 };
 
+export const ShortRail: Story = {
+  args: NestedDeepActive.args,
+  decorators: [
+    (story) => <div style={{ '--rail-height': '228px' } as React.CSSProperties}>{story()}</div>,
+  ],
+};
+
 export const MultiLevelNesting: Story = {
   args: {
     sidebarGroups: [mockGroupOverview, mockGroupWithMultiLevelNested],

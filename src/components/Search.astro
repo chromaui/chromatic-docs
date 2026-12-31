@@ -1,17 +1,120 @@
 ---
-import { color, maxSm, minMd, minSm, spacing } from '@chromatic-com/tetra';
+import { color, maxSm, minMd, minSm, typography } from '@chromatic-com/tetra';
 import { css, Global } from '@emotion/react';
 
 const styles = css`
-  :root {
-    --docsearch-primary-color: ${color.blue500};
-    --docsearch-muted-color: ${color.slate600};
+  html[data-theme] {
+    --docsearch-modal-background: var(--canvas);
+    --docsearch-modal-shadow: 0 0 0 1px var(--line), 0 8px 24px ${color.blackTr10};
+    --docsearch-searchbox-focus-background: var(--canvas);
+    --docsearch-searchbox-shadow: inset 0 -1px var(--line);
+    --docsearch-searchbox-height: 56px;
+    --docsearch-footer-height: 48px;
+    --docsearch-footer-background: var(--canvas);
+    --docsearch-footer-shadow: inset 0 1px var(--line);
+    --docsearch-muted-color: var(--muted);
+    --docsearch-highlight-color: var(--link);
+    --docsearch-hit-height: 40px;
+    /* Space for 12 rows (including group labels) plus the search field and footer. */
+    --docsearch-modal-height: calc(
+      12 * var(--docsearch-hit-height) + var(--docsearch-searchbox-height) +
+        var(--docsearch-footer-height) + var(--docsearch-spacing)
+    );
+    --docsearch-hit-background: transparent;
+    --docsearch-hit-color: var(--text);
+    --docsearch-hit-active-color: var(--heading);
+    --docsearch-hit-shadow: none;
   }
 
-  ${maxSm} {
-    #docsearch {
-      width: 36px;
-    }
+  .DocSearch-SearchBar {
+    padding-top: 0;
+  }
+
+  .DocSearch-Form {
+    border-radius: 0;
+  }
+
+  .DocSearch-MagnifierLabel svg,
+  .DocSearch-LoadingIndicator svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .DocSearch-Hit {
+    padding-bottom: 0;
+  }
+
+  .DocSearch-Hit-source {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 12px;
+    padding-inline: calc(var(--docsearch-spacing) + 4px);
+  }
+
+  .DocSearch-Hit-Container {
+    min-height: var(--docsearch-hit-height);
+    height: auto;
+  }
+
+  .DocSearch-Hit-title {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .DocSearch-Hit[aria-selected='true'] a {
+    background: var(--line);
+  }
+
+  .DocSearch-Hit[aria-selected='true'] mark,
+  .DocSearch-Hit mark {
+    --docsearch-hit-active-color: var(--link);
+    color: var(--link);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .DocSearch-StartScreen,
+  .DocSearch-NoResults {
+    padding: 32px 24px;
+    width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .DocSearch-Screen-Icon {
+    line-height: 0;
+  }
+
+  .DocSearch-Title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .DocSearch-Help {
+    font-size: 14px;
+  }
+
+  .DocSearch-NoResults-Prefill-List {
+    padding: 20px 0 0;
+  }
+
+  .DocSearch-NoResults-Prefill-List li {
+    line-height: 28px;
+  }
+
+  .DocSearch-Footer {
+    padding-inline: 24px;
+  }
+
+  .DocSearch-Commands {
+    gap: 12px;
+  }
+
+  #docsearch {
+    height: 28px;
+    min-width: 0;
   }
 
   ${minMd} {
@@ -20,35 +123,46 @@ const styles = css`
     }
   }
 
+  ${maxSm} {
+    #docsearch {
+      width: 28px;
+    }
+  }
+
   .DocSearch-Button {
-    background: ${color.white};
-    box-shadow: ${color.blackTr10} 0 0 0 1px inset;
-    color: ${color.slate500};
+    ${typography.body14}
+    display: flex;
+    align-items: center;
     justify-content: center;
-
-    line-height: 16px;
     margin: 0;
-    padding: 10px 14px;
+    padding: 0 12px;
     width: 100%;
+    height: 28px;
+    border-radius: 99px;
+    font-size: 12px;
+    border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+    cursor: pointer;
 
-    &:focus,
-    &:focus:hover {
-      background: ${color.white};
-      box-shadow: ${color.blue500} 0 0 0 1px inset;
-      color: ${color.slate500};
+    &:hover,
+    &:focus-visible {
+      color: var(--heading);
+      background: var(--subtle);
+      border-color: var(--muted);
+      box-shadow: none;
     }
 
-    &:hover {
-      background: ${color.white};
-      box-shadow: ${color.blackTr10} 0 0 0 1px inset;
-      color: ${color.slate500};
+    &:focus-visible {
+      outline: 2px solid var(--link);
     }
   }
 
   .DocSearch-Button .DocSearch-Search-Icon {
     color: currentColor;
-    height: 1em;
-    width: 1em;
+    height: 14px;
+    width: 14px;
   }
 
   .DocSearch-Button-Placeholder {
@@ -58,6 +172,7 @@ const styles = css`
 
   .DocSearch-Button-Keys {
     min-width: 0;
+    gap: 2px;
   }
 
   .DocSearch-Button-Keys,
@@ -67,8 +182,7 @@ const styles = css`
 
   ${minSm} {
     .DocSearch-Button {
-      min-width: ${spacing[36]};
-      max-width: ${spacing[48]};
+      min-width: 140px;
       justify-content: space-between;
     }
 
@@ -78,7 +192,7 @@ const styles = css`
 
     .DocSearch-Button-Keys,
     .DocSearch-Button-Placeholder {
-      display: initial;
+      display: flex;
     }
   }
 
@@ -91,7 +205,7 @@ const styles = css`
     color: var(--docsearch-text-color);
     flex: 1;
     font: inherit;
-    font-size: 1.2em;
+    font-size: 16px;
     height: 100%;
     outline: none;
     padding: 0 0 0 8px;
@@ -101,32 +215,69 @@ const styles = css`
   .DocSearch-Button-Key,
   .DocSearch-Commands-Key {
     align-items: center;
-    background: rgba(0, 0, 0, 0.07);
+    background: var(--subtle);
     border-radius: 2px;
     box-shadow: none;
-    color: #666er;
+    color: var(--muted);
     display: inline-flex;
     font-family: inherit;
     font-size: 11px;
-    height: 16px;
+    height: 20px;
     justify-content: center;
-    line-height: 17px;
+    line-height: 18px;
     margin-right: 2px;
-    min-width: 16px;
-    padding: 0 2px;
+    min-width: 20px;
+    padding: 0 4px;
     user-select: none;
     width: auto;
   }
 
+  .DocSearch-Button-Key {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    gap: 2px;
+    top: 0;
+    min-width: 0;
+  }
+
   .DocSearch-Label {
-    margin-left: 2px;
+    margin-left: 4px;
+  }
+
+  .DocSearch-VisuallyHiddenForAccessibility {
+    position: absolute;
+    clip-path: inset(50%);
   }
 `;
 const ALGOLIA_API_KEY = import.meta.env.PUBLIC_ALGOLIA_API_KEY;
 ---
 
 <Global styles={styles} />
-<div id="docsearch" style="height: 36px"></div>
+<div id="docsearch"></div>
+<script>
+  // DocSearch unmounts the modal on Escape, leaving focus on the body.
+  let invoker: HTMLElement | null;
+  document.addEventListener('focusin', ({ target, relatedTarget }) => {
+    if (!(target instanceof Element && target.closest('.DocSearch-Container'))) return;
+    if (relatedTarget instanceof Element && relatedTarget.closest('.DocSearch-Container')) return;
+    invoker = relatedTarget instanceof HTMLElement ? relatedTarget : null;
+  });
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key !== 'Escape' || !document.querySelector('.DocSearch-Container')) return;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body)
+          (invoker ?? document.querySelector<HTMLElement>('.DocSearch-Button'))?.focus({
+            preventScroll: true,
+          });
+        invoker = null;
+      });
+    },
+    true
+  );
+</script>
 <script is:inline src="https://cdn.jsdelivr.net/npm/@docsearch/js@3"></script>
 <script is:inline define:vars={{ ALGOLIA_API_KEY }}>
   window.docsearch({
@@ -158,7 +309,6 @@ const ALGOLIA_API_KEY = import.meta.env.PUBLIC_ALGOLIA_API_KEY;
     background: rgba(0, 0, 0, 0.01);
     color: transparent;
     cursor: progress;
-    width: 9rem;
-    border-radius: 40px;
+    border-radius: 99px;
   }
 </style>
