@@ -19,7 +19,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
 <IntegrationSnippets>
   <Fragment slot="storybook">
     ```yml title=".gitlab-ci.yml"
-    image: node:krypton
+    image: node:lithium
 
     stages:
       - UI_Tests
@@ -41,7 +41,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
   </Fragment>
   <Fragment slot="vitest">
     ```yml title=".gitlab-ci.yml"
-    image: node:krypton
+    image: node:lithium
 
     stages:
       - UI_Tests
@@ -58,7 +58,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
     Vitest:
       stage: UI_Tests
       needs: []
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       script:
         - npx vitest run
       artifacts:
@@ -80,7 +80,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
   </Fragment>
   <Fragment slot="playwright">
     ```yml title=".gitlab-ci.yml"
-    image: node:krypton
+    image: node:lithium
 
     stages:
       - UI_Tests
@@ -97,7 +97,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
     Playwright:
       stage: UI_Tests
       needs: []
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       script:
         - npx playwright test
       allow_failure: true
@@ -119,7 +119,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
   </Fragment>
   <Fragment slot="cypress">
     ```yml title=".gitlab-ci.yml"
-    image: node:krypton
+    image: node:lithium
 
     stages:
       - UI_Tests
@@ -137,7 +137,7 @@ To integrate Chromatic with your existing pipeline, you'll need to add the follo
     Cypress:
       stage: UI_Tests
       needs: []
-      image: cypress/browsers:node-24.22.1-chrome-156.0.8078.73-1-ff-159.0-edge-156.0.4314.50-1
+      image: cypress/browsers:node-26.15.1-chrome-159.0.8154.112-1-ff-162.0.2-edge-159.0.4402.72-1
       variables:
         ELECTRON_EXTRA_LAUNCH_ARGS: "--remote-debugging-port=9222"
       script:
@@ -177,7 +177,7 @@ To improve the performance of your pipeline, you can use the [interruptible](htt
 This keyword has no effect if [automatic cancellation of redundant pipelines](https://docs.gitlab.com/ee/ci/pipelines/settings.html#auto-cancel-redundant-pipelines) is disabled. When enabled, a running job with `interruptible: true` is canceled when starting a pipeline for a new change on the same branch.
 
 ```yml title=".gitlab-ci.yml"
-image: node:krypton
+image: node:lithium
 
 stages:
   - UI_Tests
